@@ -578,7 +578,9 @@
     const GUIDE_PX_PER_MIN = 8;
     const GUIDE_NOW_INSET_PX = 96;
     // Short clips pack into chunks; clips at/above SOLO stay alone.
+    // Any leftover under MIN gets merged into a neighbor so the guide never shows a tiny slot.
     const GUIDE_SOLO_SEC = 10 * 60;
+    const GUIDE_MIN_SEC = 10 * 60;
     const GUIDE_CHUNK_TARGET_SEC = 18 * 60;
     const STATIONS = [
       { id: 'ab', name: 'AB', blurb: 'Sequential', seed: null, logoClass: 'logo-ab' },
@@ -812,7 +814,44 @@
           isNow
         });
       }
+      return mergeShortGuideChunks(out);
+    }
+
+    function mergeShortGuideChunks(chunks) {
+      const out = chunks.slice();
+      let i = 0;
+      while (i < out.length) {
+        const cur = out[i];
+        const dur = (cur.endMs - cur.startMs) / 1000;
+        if (dur >= GUIDE_MIN_SEC || out.length === 1) {
+          i += 1;
+          continue;
+        }
+        if (i > 0) {
+          const prev = out[i - 1];
+          prev.endMs = cur.endMs;
+          prev.items = prev.items.concat(cur.items);
+          prev.count = prev.items.length;
+          prev.isNow = prev.isNow || cur.isNow;
+          out.splice(i, 1);
+          continue;
+        }
+        if (i + 1 < out.length) {
+          const next = out[i + 1];
+          next.startMs = cur.startMs;
+          next.items = cur.items.concat(next.items);
+          next.count = next.items.length;
+          next.isNow = next.isNow || cur.isNow;
+          out.splice(i, 1);
+          continue;
+        }
+        i += 1;
+      }
       return out;
+    }
+
+    function firstLabel(text) {
+      return String(text || '').split(';')[0].trim();
     }
 
     function clipArtist(item) {
@@ -821,12 +860,12 @@
       const re = /[A-Z]{2,4}\[([^\]]*)\]/g;
       let m;
       while ((m = re.exec(raw)) !== null) {
-        const text = m[1].trim();
+        const text = firstLabel(m[1]);
         if (!text) continue;
         const artist = text.split(/\s+[-–—]\s+/)[0].trim();
         if (artist && !artists.includes(artist)) artists.push(artist);
       }
-      if (artists.length) return artists.join(' · ');
+      if (artists.length) return artists[0];
       if (/^FBC\b/i.test(raw)) return 'Full broadcast';
       if (/^RCL\b/i.test(raw)) return 'Recap';
       if (/^RXN\b/i.test(raw)) return 'Rate-a-record';
@@ -932,11 +971,11 @@
       const re = /[A-Z]{2,4}\[([^\]]*)\]/g;
       let m;
       while ((m = re.exec(raw)) !== null) {
-        const text = m[1].trim();
+        const text = firstLabel(m[1]);
         if (text) parts.push(text);
       }
-      if (parts.length) return parts.join(' · ');
-      return raw.replace(/^[A-Z]{2,4}\[/, '').replace(/\]$/, '').trim() || item.id;
+      if (parts.length) return parts[0];
+      return firstLabel(raw.replace(/^[A-Z]{2,4}\[/, '').replace(/\]$/, '')) || item.id;
     }
 
     function formatDate(raw) {
