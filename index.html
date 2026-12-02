@@ -15,7 +15,28 @@
       margin-inline: auto;
       padding: 16px;
     }
-    #player { width: 100%; aspect-ratio: 16 / 9; background: #000; }
+    .player-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      overflow: hidden;
+    }
+    #player { width: 100%; height: 100%; }
+    /* Block YouTube chrome / click-to-pause; leave bottom-right open for Skip Ad */
+    .block {
+      position: absolute;
+      z-index: 2;
+      background: transparent;
+    }
+    .block-top { left: 0; right: 0; top: 0; height: 72%; }
+    .block-left { left: 0; width: 55%; bottom: 0; height: 28%; }
+    .block-mid {
+      left: 55%;
+      right: 28%;
+      bottom: 14%;
+      height: 14%;
+    }
     #meta { margin-top: 12px; font-size: 14px; line-height: 1.4; }
     #meta .muted { color: #666; }
     button {
@@ -30,8 +51,14 @@
 <body>
   <button id="start" disabled>Start</button>
   <button id="resync" disabled>Resync</button>
+  <button id="mute" disabled>Mute</button>
   <div id="status">Loading playlist…</div>
-  <div id="player"></div>
+  <div class="player-wrap">
+    <div id="player"></div>
+    <div class="block block-top" aria-hidden="true"></div>
+    <div class="block block-left" aria-hidden="true"></div>
+    <div class="block block-mid" aria-hidden="true"></div>
+  </div>
   <div id="meta">
     <div id="title">—</div>
     <div id="detail" class="muted"></div>
@@ -52,14 +79,23 @@
     let started = false;
     let syncTimer = null;
     let seeking = false;
+    let userMuted = false;
 
     const statusEl = document.getElementById('status');
     const titleEl = document.getElementById('title');
     const detailEl = document.getElementById('detail');
     const startBtn = document.getElementById('start');
     const resyncBtn = document.getElementById('resync');
+    const muteBtn = document.getElementById('mute');
 
     function setStatus(msg) { statusEl.textContent = msg; }
+
+    function applyMute() {
+      if (!player) return;
+      if (userMuted) player.mute();
+      else player.unMute();
+      muteBtn.textContent = userMuted ? 'Unmute' : 'Mute';
+    }
 
     function getSync() {
       if (!library.length || !totalLoop) return null;
@@ -89,8 +125,8 @@
       showMeta(item);
       seeking = true;
       player.loadVideoById({ videoId: item.id, startSeconds: Math.max(0, seek) });
-      player.unMute();
       player.setVolume(100);
+      applyMute();
       setTimeout(() => { seeking = false; }, 1500);
       setStatus(force ? 'Resynced' : 'On air');
     }
@@ -113,10 +149,8 @@
         return;
       }
 
-      // Same clip: correct ad / buffer drift against the global clock.
       if (seeking) return;
       const state = player.getPlayerState();
-      // 1=playing, 2=paused (ads often look like paused/buffering)
       if (state !== YT.PlayerState.PLAYING && state !== YT.PlayerState.BUFFERING && state !== YT.PlayerState.PAUSED) {
         return;
       }
@@ -127,6 +161,7 @@
         seeking = true;
         player.seekTo(sync.seek, true);
         if (state !== YT.PlayerState.PLAYING) player.playVideo();
+        applyMute();
         setStatus(`Corrected ${drift.toFixed(1)}s drift`);
         setTimeout(() => { seeking = false; }, 1200);
       }
@@ -135,6 +170,8 @@
     function onPlayerReady() {
       startBtn.disabled = false;
       resyncBtn.disabled = false;
+      muteBtn.disabled = false;
+      applyMute();
       setStatus('Ready — press Start');
     }
 
@@ -144,24 +181,18 @@
         currentIndex = null;
         checkSync();
       }
-      // After an ad, YouTube often resumes PLAYING behind the clock.
       if (event.data === YT.PlayerState.PLAYING) {
+        applyMute();
         checkSync();
       }
     }
 
     function onPlayerError() {
       setStatus('Clip failed — skipping');
-      // Skip this slot for this loop by jumping to next scheduled item.
       const sync = getSync();
       if (!sync) return;
       const next = (sync.index + 1) % library.length;
       currentIndex = null;
-      // Advance global position conceptually by loading whatever clock says soon;
-      // force next item immediately with seek 0 relative to its slot start.
-      let pos = 0;
-      for (let i = 0; i < next; i++) pos += library[i].duration;
-      // Recompute using clock; if still on bad item, nudge index.
       setTimeout(() => {
         const again = getSync();
         if (again && again.index === sync.index) {
@@ -179,7 +210,9 @@
         height: '100%',
         playerVars: {
           autoplay: 0,
-          controls: 1,
+          controls: 0,
+          disablekb: 1,
+          fs: 0,
           modestbranding: 1,
           rel: 0,
           iv_load_policy: 3,
@@ -203,6 +236,11 @@
 
     resyncBtn.addEventListener('click', () => {
       hardResync();
+    });
+
+    muteBtn.addEventListener('click', () => {
+      userMuted = !userMuted;
+      applyMute();
     });
 
     async function init() {
