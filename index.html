@@ -6,7 +6,7 @@
   <title>Channel AB</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Bungee&family=Monoton&family=Titan+One&display=optional" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Bebas+Neue&family=Bungee&family=Monoton&family=Titan+One&display=optional" rel="stylesheet">
   <style>
     * { box-sizing: border-box; }
     body {
@@ -86,11 +86,11 @@
     .station-logo {
       flex-shrink: 0;
       display: flex;
-      align-items: flex-start;
+      align-items: center;
       justify-content: center;
       height: 44px;
       width: 5.25rem;
-      padding-top: 6px;
+      padding: 0;
       box-sizing: border-box;
       line-height: 1;
       letter-spacing: 0.02em;
@@ -105,18 +105,21 @@
       font-family: "Monoton", "Courier New", cursive;
       font-size: 28px;
     }
-    .station-logo.logo-ab3 {
-      font-family: "Bungee", Impact, sans-serif;
-      font-size: 20px;
+    .station-logo .station-mark {
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      height: 34px;
-      width: auto;
-      min-width: 2.75rem;
-      margin-top: 6px;
-      padding: 3px 5px 2px;
-      border: 2px solid #000;
+      line-height: 1;
+      max-width: 100%;
+    }
+    .station-logo.logo-ab3 {
+      font-family: "Bungee", Impact, sans-serif;
+      font-size: 18px;
       overflow: visible;
+    }
+    .station-logo.logo-ab3 .station-mark {
+      border: 2px solid #000;
+      padding: 4px 5px;
     }
     .station-logo.logo-ab3 sup {
       font-size: 0.62em;
@@ -128,6 +131,23 @@
       font-size: 26px;
       letter-spacing: 0.04em;
     }
+    .station-logo.logo-abplus {
+      font-family: "Archivo Black", Impact, sans-serif;
+      font-size: 18px;
+      letter-spacing: 0.04em;
+      overflow: visible;
+    }
+    .station-logo.logo-abplus .station-mark {
+      min-height: 1.7em;
+      padding: 0 7px;
+      background: #000;
+      color: #fff;
+      box-sizing: border-box;
+    }
+    .station-logo.logo-abplus .plus {
+      color: #fff;
+      margin-left: 1px;
+    }
     @media (max-width: 640px) {
       .station-logo {
         height: 38px;
@@ -135,14 +155,14 @@
       }
       .station-logo.logo-ab { font-size: 34px; }
       .station-logo.logo-ab2 { font-size: 22px; }
-      .station-logo.logo-ab3 {
-        font-size: 16px;
-        height: 28px;
-        min-width: 2.4rem;
-        margin-top: 4px;
-        padding: 2px 4px 1px;
-      }
+      .station-logo.logo-ab3 { font-size: 14px; }
+      .station-logo.logo-ab3 .station-mark { padding: 3px 4px; }
       .station-logo.logo-ab4 { font-size: 20px; }
+      .station-logo.logo-abplus { font-size: 15px; }
+      .station-logo.logo-abplus .station-mark {
+        min-height: 1.7em;
+        padding: 0 6px;
+      }
       .meta-row {
         flex-direction: column;
         align-items: stretch;
@@ -381,8 +401,9 @@
       font-size: 13px;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       border: 2px solid #000;
-      padding: 2px 4px 1px;
+      padding: 3px 4px;
       line-height: 1;
       width: fit-content;
     }
@@ -395,6 +416,24 @@
       font-family: "Titan One", cursive;
       font-size: 16px;
       letter-spacing: 0.04em;
+    }
+    .guide-station-name.logo-abplus {
+      font-family: "Archivo Black", Impact, sans-serif;
+      font-size: 14px;
+      letter-spacing: 0.04em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: fit-content;
+      min-height: 1.7em;
+      padding: 0 6px;
+      background: #000;
+      color: #fff;
+      line-height: 1;
+      box-sizing: border-box;
+    }
+    .guide-station-name.logo-abplus .plus {
+      margin-left: 1px;
     }
     .guide-station-blurb {
       font-size: 11px;
@@ -643,8 +682,10 @@
     const GUIDE_SOLO_SEC = 10 * 60;
     const GUIDE_MIN_SEC = 10 * 60;
     const GUIDE_CHUNK_TARGET_SEC = 18 * 60;
+    const AB_PLUS_MIN_SEC = 18 * 60;
     const STATIONS = [
       { id: 'ab', name: 'AB', blurb: 'Sequential', seed: null, logoClass: 'logo-ab' },
+      { id: 'abplus', name: 'AB+', blurb: 'Long videos only', seed: 0xab5005, logoClass: 'logo-abplus', logoHtml: 'AB<span class="plus">+</span>', minDuration: AB_PLUS_MIN_SEC },
       { id: 'ab2', name: 'AB-2', blurb: 'Random', seed: 0xab2001, logoClass: 'logo-ab2' },
       { id: 'ab3', name: 'AB-3', blurb: 'Random', seed: 0xab3002, logoClass: 'logo-ab3', logoHtml: 'AB<sup>3</sup>' },
       { id: 'ab4', name: 'AB.IV', blurb: 'Random', seed: 0xab4003, logoClass: 'logo-ab4' }
@@ -652,6 +693,7 @@
 
     let library = [];
     let stationItems = {};
+    let stationLoops = {};
     let totalLoop = 0;
     let tunedStationId = 'ab';
     let player = null;
@@ -749,15 +791,25 @@
 
     function buildStationPlaylists() {
       stationItems = {};
+      stationLoops = {};
       STATIONS.forEach((station) => {
+        let items = library;
+        if (station.minDuration) {
+          items = library.filter((it) => (it.duration || 0) >= station.minDuration);
+        }
         stationItems[station.id] = station.seed == null
-          ? library.slice()
-          : seededShuffle(library, station.seed);
+          ? items.slice()
+          : seededShuffle(items, station.seed);
+        stationLoops[station.id] = stationItems[station.id].reduce((s, it) => s + (it.duration || 0), 0);
       });
     }
 
     function itemsFor(stationId) {
       return stationItems[stationId] || library;
+    }
+
+    function loopFor(stationId) {
+      return stationLoops[stationId] || totalLoop;
     }
 
     function activeItems() {
@@ -767,8 +819,9 @@
     function getSync(stationId) {
       const id = stationId || tunedStationId;
       const items = itemsFor(id);
-      if (!items.length || !totalLoop) return null;
-      let pos = Math.floor(Date.now() / 1000) % totalLoop;
+      const loop = loopFor(id);
+      if (!items.length || !loop) return null;
+      let pos = Math.floor(Date.now() / 1000) % loop;
       for (let i = 0; i < items.length; i++) {
         const d = items[i].duration;
         if (pos < d) return { index: i, seek: pos, item: items[i], stationId: id };
@@ -917,6 +970,10 @@
 
     function clipArtist(item) {
       const raw = (item.desc || '').trim();
+      if (/^FBC\b/i.test(raw)) {
+        const date = formatBroadcastDate(item.date);
+        return date ? date + ' Broadcast' : 'Full broadcast';
+      }
       const artists = [];
       const re = /[A-Z]{2,4}\[([^\]]*)\]/g;
       let m;
@@ -927,7 +984,6 @@
         if (artist && !artists.includes(artist)) artists.push(artist);
       }
       if (artists.length) return artists[0];
-      if (/^FBC\b/i.test(raw)) return 'Full broadcast';
       if (/^RCL\b/i.test(raw)) return 'Recap';
       if (/^RXN\b/i.test(raw)) return 'Rate-a-record';
       return clipTitle(item);
@@ -1016,7 +1072,16 @@
       return STATIONS.find((s) => s.id === stationId) || STATIONS[0];
     }
 
-    function applyStationMark(el, station) {
+    function applyStationMark(el, station, opts) {
+      const wrapInner = opts && opts.wrap;
+      if (wrapInner) {
+        const mark = document.createElement('span');
+        mark.className = 'station-mark';
+        if (station.logoHtml) mark.innerHTML = station.logoHtml;
+        else mark.textContent = station.name;
+        el.replaceChildren(mark);
+        return;
+      }
       if (station.logoHtml) el.innerHTML = station.logoHtml;
       else el.textContent = station.name;
     }
@@ -1025,7 +1090,7 @@
       if (!stationLogoEl) return;
       const station = stationById(tunedStationId);
       stationLogoEl.className = 'station-logo channel-only ' + station.logoClass;
-      applyStationMark(stationLogoEl, station);
+      applyStationMark(stationLogoEl, station, { wrap: true });
       stationLogoEl.setAttribute('aria-label', 'Station ' + station.name);
       stationLogoEl.removeAttribute('aria-hidden');
     }
@@ -1056,6 +1121,20 @@
         year: 'numeric',
         timeZone: 'UTC'
       });
+    }
+
+    function formatBroadcastDate(raw) {
+      if (!raw) return '';
+      const m = String(raw).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if (!m) return raw === 'undated' ? '' : String(raw);
+      const d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]));
+      if (Number.isNaN(d.getTime())) return '';
+      return d.toLocaleDateString('en-US', {
+        month: 'long',
+        day: 'numeric',
+        year: 'numeric',
+        timeZone: 'UTC'
+      }).replace(',', '');
     }
 
     function showMeta(item) {
@@ -1769,7 +1848,7 @@
       }
       buildStationPlaylists();
       const hours = (totalLoop / 3600).toFixed(1);
-      setStatus(`Loaded ${library.length} clips · ${hours}h loop · 4 stations`);
+      setStatus(`Loaded ${library.length} clips · ${hours}h loop · ${STATIONS.length} stations`);
       renderPlaylist();
       updateStationLogo();
       if (mode === 'channel') startGuideTimer();
