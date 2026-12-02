@@ -22,7 +22,6 @@
       background: #000;
       overflow: hidden;
     }
-    /* Zoom/crop so YouTube title + control bar sit outside the visible frame */
     .player-crop {
       position: absolute;
       top: -12%;
@@ -36,42 +35,87 @@
       height: 100% !important;
       border: 0;
     }
-    /* Catch clicks/hover so YouTube chrome does not appear; hole for Skip Ad */
+    /* Full cover — blocks YouTube hover chrome entirely */
     .shield {
       position: absolute;
       inset: 0;
       z-index: 3;
-      display: grid;
-      grid-template-columns: 1fr 38%;
-      grid-template-rows: 1fr 34%;
     }
-    .shield > div { background: transparent; }
-    .shield .hole { pointer-events: none; }
+    /* After pressing Skip Ad, open bottom-right so YouTube's Skip is clickable */
+    .player-wrap.allow-skip .shield {
+      clip-path: polygon(
+        0% 0%, 100% 0%, 100% 64%,
+        58% 64%, 58% 100%, 0% 100%
+      );
+    }
     #meta { margin-top: 12px; font-size: 14px; line-height: 1.4; }
     #meta .muted { color: #666; }
-    button {
-      font: inherit;
-      padding: 8px 14px;
-      margin: 0 8px 12px 0;
-      cursor: pointer;
+    .toolbar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+      align-items: center;
     }
+    .toolbar button {
+      font: inherit;
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      margin: 0;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #fff;
+      border: 1px solid #000;
+      color: #000;
+    }
+    .toolbar button:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+    .toolbar button svg {
+      width: 18px;
+      height: 18px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    #mute .icon-muted { display: none; }
+    #mute.is-muted .icon-on { display: none; }
+    #mute.is-muted .icon-muted { display: block; }
+    #skipAd { display: none; }
+    #skipAd.show { display: inline-flex; }
     #status { font-size: 13px; color: #666; margin-bottom: 8px; }
   </style>
 </head>
 <body>
-  <button id="start" disabled>Start</button>
-  <button id="resync" disabled>Resync</button>
-  <button id="mute" disabled>Mute</button>
-  <button id="youtube" disabled>YouTube</button>
+  <div class="toolbar">
+    <button id="start" type="button" disabled title="Start" aria-label="Start">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4" fill="currentColor" stroke="none"></polygon></svg>
+    </button>
+    <button id="resync" type="button" disabled title="Resync" aria-label="Resync">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
+    </button>
+    <button id="mute" type="button" disabled title="Mute" aria-label="Mute">
+      <svg class="icon-on" viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" stroke="none"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+      <svg class="icon-muted" viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" stroke="none"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>
+    </button>
+    <button id="youtube" type="button" disabled title="Open on YouTube" aria-label="Open on YouTube">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z" fill="currentColor" stroke="none"></path><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="#fff" stroke="none"></polygon></svg>
+    </button>
+    <button id="skipAd" type="button" title="Skip Ad" aria-label="Skip Ad">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="5 4 15 12 5 20 5 4" fill="currentColor" stroke="none"></polygon><line x1="19" y1="5" x2="19" y2="19"></line></svg>
+    </button>
+  </div>
   <div id="status">Loading playlist…</div>
-  <div class="player-wrap">
+  <div class="player-wrap" id="playerWrap">
     <div class="player-crop">
       <div id="player"></div>
     </div>
-    <div class="shield" aria-hidden="true">
-      <div></div><div></div>
-      <div></div><div class="hole"></div>
-    </div>
+    <div class="shield" aria-hidden="true"></div>
   </div>
   <div id="meta">
     <div id="title">—</div>
@@ -79,9 +123,10 @@
   </div>
 
   <script>
-    // YouTube embeds can show ads. We cannot turn them off.
-    // Sync fix: every second, compare playback time to the global clock
-    // and seek if drift is large (typical after an ad).
+    // YouTube embeds can show ads. We cannot turn them off or click Skip for you.
+    // The player stays fully covered so settings/controls never appear.
+    // When an ad is likely, a Skip Ad button appears; pressing it opens a
+    // corner so you can click YouTube's own Skip once.
 
     const DRIFT_SEC = 2.5;
     const SYNC_MS = 1000;
@@ -94,6 +139,10 @@
     let syncTimer = null;
     let seeking = false;
     let userMuted = false;
+    let adLikely = false;
+    let lastPlayerTime = -1;
+    let stuckTicks = 0;
+    let skipHoleTimer = null;
 
     const statusEl = document.getElementById('status');
     const titleEl = document.getElementById('title');
@@ -102,6 +151,8 @@
     const resyncBtn = document.getElementById('resync');
     const muteBtn = document.getElementById('mute');
     const youtubeBtn = document.getElementById('youtube');
+    const skipAdBtn = document.getElementById('skipAd');
+    const playerWrap = document.getElementById('playerWrap');
 
     function setStatus(msg) { statusEl.textContent = msg; }
 
@@ -109,7 +160,9 @@
       if (!player) return;
       if (userMuted) player.mute();
       else player.unMute();
-      muteBtn.textContent = userMuted ? 'Unmute' : 'Mute';
+      muteBtn.classList.toggle('is-muted', userMuted);
+      muteBtn.title = userMuted ? 'Unmute' : 'Mute';
+      muteBtn.setAttribute('aria-label', userMuted ? 'Unmute' : 'Mute');
     }
 
     function getSync() {
@@ -149,10 +202,59 @@
       detailEl.textContent = formatDate(item.date);
     }
 
+    function setSkipHole(open) {
+      playerWrap.classList.toggle('allow-skip', open);
+    }
+
+    function updateAdUi(likely) {
+      adLikely = likely;
+      skipAdBtn.classList.toggle('show', likely);
+      if (!likely) {
+        setSkipHole(false);
+        if (skipHoleTimer) {
+          clearTimeout(skipHoleTimer);
+          skipHoleTimer = null;
+        }
+      }
+    }
+
+    function detectAd() {
+      if (!started || !player || seeking) return false;
+      if (typeof player.getCurrentTime !== 'function') return false;
+      const sync = getSync();
+      if (!sync) return false;
+      const state = player.getPlayerState();
+      const t = player.getCurrentTime();
+      if (typeof t !== 'number' || Number.isNaN(t)) return false;
+
+      const playing = state === YT.PlayerState.PLAYING || state === YT.PlayerState.BUFFERING;
+
+      // Preroll: clock is into the clip but playback is still near 0
+      if (playing && sync.seek > 5 && t < 1.5) return true;
+
+      // Behind the schedule while "playing" — typical during an ad
+      if (playing && sync.seek - t > 6) return true;
+
+      // Playback clock frozen while YouTube reports playing
+      if (state === YT.PlayerState.PLAYING) {
+        if (lastPlayerTime >= 0 && Math.abs(t - lastPlayerTime) < 0.15) stuckTicks += 1;
+        else stuckTicks = 0;
+        lastPlayerTime = t;
+        if (stuckTicks >= 3 && sync.seek > 2) return true;
+      } else {
+        stuckTicks = 0;
+        lastPlayerTime = t;
+      }
+      return false;
+    }
+
     function loadSlot(item, seek, force) {
       if (!player || typeof player.loadVideoById !== 'function') return;
       showMeta(item);
       seeking = true;
+      updateAdUi(false);
+      lastPlayerTime = -1;
+      stuckTicks = 0;
       player.loadVideoById({ videoId: item.id, startSeconds: Math.max(0, seek) });
       player.setVolume(100);
       applyMute();
@@ -169,6 +271,10 @@
 
     function checkSync() {
       if (!started || !player || typeof player.getCurrentTime !== 'function') return;
+
+      const likely = detectAd();
+      updateAdUi(likely);
+
       const sync = getSync();
       if (!sync) return;
 
@@ -178,7 +284,9 @@
         return;
       }
 
-      if (seeking) return;
+      // Don't fight YouTube during an ad — wait for Skip / ad end
+      if (seeking || likely) return;
+
       const state = player.getPlayerState();
       if (state !== YT.PlayerState.PLAYING && state !== YT.PlayerState.BUFFERING && state !== YT.PlayerState.PAUSED) {
         return;
@@ -210,7 +318,6 @@
       applyMute();
       try {
         const iframe = player.getIframe();
-        iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture');
         iframe.style.border = '0';
       } catch (_) {}
       setStatus('Ready — press Start');
@@ -220,6 +327,7 @@
       if (!started) return;
       if (event.data === YT.PlayerState.ENDED) {
         currentIndex = null;
+        updateAdUi(false);
         checkSync();
       }
       if (event.data === YT.PlayerState.PLAYING) {
@@ -230,6 +338,7 @@
 
     function onPlayerError() {
       setStatus('Clip failed — skipping');
+      updateAdUi(false);
       const sync = getSync();
       if (!sync) return;
       const next = (sync.index + 1) % library.length;
@@ -258,8 +367,7 @@
           rel: 0,
           iv_load_policy: 3,
           playsinline: 1,
-          cc_load_policy: 0,
-          autohide: 1
+          cc_load_policy: 0
         },
         events: {
           onReady: onPlayerReady,
@@ -277,9 +385,7 @@
       syncTimer = setInterval(checkSync, SYNC_MS);
     });
 
-    resyncBtn.addEventListener('click', () => {
-      hardResync();
-    });
+    resyncBtn.addEventListener('click', () => hardResync());
 
     muteBtn.addEventListener('click', () => {
       userMuted = !userMuted;
@@ -290,6 +396,18 @@
       const id = currentVideoId();
       if (!id) return;
       window.open('https://www.youtube.com/watch?v=' + id, '_blank', 'noopener,noreferrer');
+    });
+
+    skipAdBtn.addEventListener('click', () => {
+      // Can't press YouTube's Skip from outside the iframe — open a corner briefly.
+      setSkipHole(true);
+      setStatus('Click Skip Ad on the video');
+      if (skipHoleTimer) clearTimeout(skipHoleTimer);
+      skipHoleTimer = setTimeout(() => {
+        setSkipHole(false);
+        skipHoleTimer = null;
+        if (!adLikely) setStatus('On air');
+      }, 12000);
     });
 
     async function init() {
