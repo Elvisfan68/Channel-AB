@@ -287,7 +287,7 @@
       display: flex;
       flex-direction: column;
       border-right: 1px solid #eee;
-      padding-top: 18px;
+      padding-top: 24px;
     }
     .guide-station {
       display: flex;
@@ -336,7 +336,6 @@
       position: relative;
       overflow-x: hidden;
       overflow-y: hidden;
-      padding-top: 18px;
     }
     body.unlocked #guideScroll {
       overflow-x: auto;
@@ -345,6 +344,34 @@
     #guideTimeline {
       position: relative;
       min-height: 100%;
+    }
+    #guideRuler {
+      position: relative;
+      height: 24px;
+      border-bottom: 1px solid #eee;
+      background: #fff;
+    }
+    .guide-tick {
+      position: absolute;
+      top: 10px;
+      bottom: 0;
+      width: 1px;
+      background: #ccc;
+      pointer-events: none;
+    }
+    .guide-tick.hour {
+      top: 0;
+      background: #999;
+    }
+    .guide-tick.hour span {
+      position: absolute;
+      left: 4px;
+      top: 1px;
+      font-size: 10px;
+      line-height: 1.2;
+      color: #666;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
     }
     #guideNow {
       position: absolute;
@@ -359,10 +386,9 @@
     #guideNow::before {
       content: attr(data-label);
       position: absolute;
-      top: 0;
+      top: 1px;
       left: 50%;
-      transform: translate(-50%, 0);
-      margin-top: -16px;
+      transform: translateX(-50%);
       padding: 1px 5px;
       background: #000;
       color: #fff;
@@ -385,6 +411,8 @@
       position: absolute;
       top: 0;
       bottom: 0;
+      display: flex;
+      align-items: center;
       padding: 8px 10px;
       border-right: 1px solid #eee;
       box-sizing: border-box;
@@ -393,28 +421,14 @@
     }
     .guide-track-row.tuned .guide-slot { background: #fafafa; }
     .guide-track-row:hover .guide-slot { background: #f7f7f7; }
-    .guide-slot-time {
-      font-size: 11px;
-      font-variant-numeric: tabular-nums;
-      color: #666;
-      margin-bottom: 3px;
-    }
     .guide-slot-title {
       font-size: 13px;
       font-weight: 600;
       line-height: 1.25;
       display: -webkit-box;
-      -webkit-line-clamp: 2;
+      -webkit-line-clamp: 3;
       -webkit-box-orient: vertical;
       overflow: hidden;
-    }
-    .guide-slot-sub {
-      margin-top: 3px;
-      font-size: 11px;
-      color: #666;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
     }
     @media (max-width: 640px) {
       #guideShell { grid-template-columns: 5.75rem 1fr; }
@@ -485,6 +499,7 @@
       <div id="guideStations"></div>
       <div id="guideScroll">
         <div id="guideTimeline">
+          <div id="guideRuler" aria-hidden="true"></div>
           <div id="guideNow" aria-hidden="true"></div>
           <div id="guideTracks"></div>
         </div>
@@ -580,6 +595,7 @@
     const guideStationsEl = document.getElementById('guideStations');
     const guideScrollEl = document.getElementById('guideScroll');
     const guideTimelineEl = document.getElementById('guideTimeline');
+    const guideRulerEl = document.getElementById('guideRuler');
     const guideTracksEl = document.getElementById('guideTracks');
     const guideNowEl = document.getElementById('guideNow');
     const filterEl = document.getElementById('filter');
@@ -777,18 +793,6 @@
       return first + ' · +' + (chunk.count - 1) + ' more';
     }
 
-    function chunkSub(chunk) {
-      const secs = Math.max(0, Math.round((chunk.endMs - chunk.startMs) / 1000));
-      if (chunk.count === 1) {
-        const tags = itemTags(chunk.items[0]);
-        const parts = [];
-        if (tags.length) parts.push(tags.join('/'));
-        parts.push(formatDuration(secs));
-        return parts.join(' · ');
-      }
-      return chunk.count + ' clips · ' + formatDuration(secs);
-    }
-
     function chunkTooltip(chunk) {
       return chunk.items.map((item, idx) => (idx + 1) + '. ' + clipTitle(item)).join('\n');
     }
@@ -965,6 +969,30 @@
       if (screenLocked) snapGuideToNow();
     }
 
+    function renderGuideRuler(endMs) {
+      const frag = document.createDocumentFragment();
+      const start = new Date(guideOriginMs);
+      start.setSeconds(0, 0);
+      start.setMinutes(start.getMinutes() - (start.getMinutes() % 30));
+
+      for (let t = start.getTime(); t <= endMs; t += 30 * 60 * 1000) {
+        if (t < guideOriginMs) continue;
+        const tick = document.createElement('div');
+        const at = new Date(t);
+        const isHour = at.getMinutes() === 0;
+        tick.className = 'guide-tick' + (isHour ? ' hour' : '');
+        tick.style.left = guideXForTime(t) + 'px';
+        if (isHour) {
+          const label = document.createElement('span');
+          label.textContent = formatClock(t);
+          tick.appendChild(label);
+        }
+        frag.appendChild(tick);
+      }
+      guideRulerEl.replaceChildren(frag);
+      guideRulerEl.style.width = guideTimelineEl.style.width;
+    }
+
     function renderGuide() {
       const now = Date.now();
       guideOriginMs = now - GUIDE_PAST_SEC * 1000;
@@ -1005,18 +1033,10 @@
           slotEl.style.left = left + 'px';
           slotEl.style.width = (right - left) + 'px';
           slotEl.title = chunkTooltip(slot);
-          const time = document.createElement('div');
-          time.className = 'guide-slot-time';
-          time.textContent = formatClock(slot.startMs);
           const title = document.createElement('div');
           title.className = 'guide-slot-title';
           title.textContent = chunkTitle(slot);
-          const sub = document.createElement('div');
-          sub.className = 'guide-slot-sub';
-          sub.textContent = chunkSub(slot);
-          slotEl.appendChild(time);
           slotEl.appendChild(title);
-          slotEl.appendChild(sub);
           row.appendChild(slotEl);
         });
 
@@ -1026,6 +1046,7 @@
       guideStationsEl.replaceChildren(stationFrag);
       guideTracksEl.replaceChildren(trackFrag);
       guideTimelineEl.style.width = timelineWidth + 'px';
+      renderGuideRuler(endMs);
       updateNowLine();
 
       if (screenLocked) snapGuideToNow();
