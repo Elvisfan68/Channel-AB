@@ -72,6 +72,7 @@
     .meta-text { min-width: 0; flex: 1; }
     #title { font-weight: 600; }
     #meta .muted { color: #666; }
+    #channel a { color: inherit; }
     .controls-col {
       display: flex;
       flex-direction: column;
@@ -424,14 +425,24 @@
     }
 
     function updateChannelCredit() {
-      if (!player || typeof player.getVideoData !== 'function') return;
-      try {
-        const data = player.getVideoData() || {};
-        const name = (data.author || '').trim();
-        channelEl.textContent = name ? `via ${name}` : '';
-      } catch (_) {
-        channelEl.textContent = '';
+      channelEl.replaceChildren();
+      let name = '';
+      if (currentIndex != null && library[currentIndex] && library[currentIndex].channel) {
+        name = String(library[currentIndex].channel).trim();
       }
+      if (!name && player && typeof player.getVideoData === 'function') {
+        try {
+          const data = player.getVideoData() || {};
+          name = (data.author || '').trim();
+        } catch (_) {}
+      }
+      if (!name) return;
+      const a = document.createElement('a');
+      a.href = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(name) + '&sp=EgIQAg%253D%253D';
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.textContent = 'via ' + name;
+      channelEl.appendChild(a);
     }
 
     function applyLock() {
