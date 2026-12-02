@@ -72,10 +72,16 @@
       return null;
     }
 
+    function clipTitle(item) {
+      const raw = (item.desc || '').trim();
+      const m = raw.match(/^[A-Z]{2,4}\[(.*)\]$/);
+      if (m) return m[1].trim();
+      return raw || item.id;
+    }
+
     function showMeta(item) {
-      titleEl.textContent = item.desc || item.id;
-      const bits = [item.date, item.guests].filter(Boolean);
-      detailEl.textContent = bits.join(' · ');
+      titleEl.textContent = clipTitle(item);
+      detailEl.textContent = item.date || '';
     }
 
     function loadSlot(item, seek, force) {
