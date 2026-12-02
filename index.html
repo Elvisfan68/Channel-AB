@@ -4,6 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Channel AB</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Bungee&family=Monoton&family=Titan+One&display=swap" rel="stylesheet">
   <style>
     * { box-sizing: border-box; }
     body {
@@ -69,10 +72,46 @@
       justify-content: space-between;
       gap: 12px;
     }
+    .meta-main {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+      flex: 1;
+    }
     .meta-text { min-width: 0; flex: 1; }
     #title { font-weight: 600; }
     #meta .muted { color: #666; }
     #channel a { color: inherit; }
+    .station-logo {
+      flex-shrink: 0;
+      line-height: 0.9;
+      letter-spacing: 0.02em;
+      user-select: none;
+    }
+    .station-logo.logo-ab {
+      font-family: "Bebas Neue", sans-serif;
+      font-size: 42px;
+    }
+    .station-logo.logo-ab2 {
+      font-family: "Monoton", cursive;
+      font-size: 28px;
+    }
+    .station-logo.logo-ab3 {
+      font-family: "Bungee", sans-serif;
+      font-size: 26px;
+    }
+    .station-logo.logo-ab4 {
+      font-family: "Titan One", cursive;
+      font-size: 30px;
+    }
+    #stationLogo.station-logo { min-width: 4.5rem; }
+    @media (max-width: 640px) {
+      .station-logo.logo-ab { font-size: 34px; }
+      .station-logo.logo-ab2 { font-size: 22px; }
+      .station-logo.logo-ab3 { font-size: 20px; }
+      .station-logo.logo-ab4 { font-size: 24px; }
+    }
     .controls-col {
       display: flex;
       flex-direction: column;
@@ -269,13 +308,29 @@
       padding-left: 9px;
     }
     .guide-station-name {
-      font-weight: 600;
-      font-size: 13px;
-      line-height: 1.2;
+      line-height: 0.95;
+      letter-spacing: 0.02em;
+    }
+    .guide-station-name.logo-ab {
+      font-family: "Bebas Neue", sans-serif;
+      font-size: 28px;
+    }
+    .guide-station-name.logo-ab2 {
+      font-family: "Monoton", cursive;
+      font-size: 16px;
+    }
+    .guide-station-name.logo-ab3 {
+      font-family: "Bungee", sans-serif;
+      font-size: 15px;
+    }
+    .guide-station-name.logo-ab4 {
+      font-family: "Titan One", cursive;
+      font-size: 18px;
     }
     .guide-station-blurb {
       font-size: 11px;
       color: #666;
+      font-family: system-ui, sans-serif;
     }
     #guideScroll {
       position: relative;
@@ -379,10 +434,13 @@
 
   <div id="meta">
     <div class="meta-row">
-      <div class="meta-text">
-        <div id="title">—</div>
-        <div id="detail" class="muted"></div>
-        <div id="channel" class="muted"></div>
+      <div class="meta-main">
+        <div id="stationLogo" class="station-logo logo-ab channel-only" aria-hidden="true">AB</div>
+        <div class="meta-text">
+          <div id="title">—</div>
+          <div id="detail" class="muted"></div>
+          <div id="channel" class="muted"></div>
+        </div>
       </div>
       <div class="controls-col">
         <div class="toolbar">
@@ -478,10 +536,10 @@
     const GUIDE_SOLO_SEC = 5 * 60;
     const GUIDE_CHUNK_TARGET_SEC = 12 * 60;
     const STATIONS = [
-      { id: 'ab', name: 'AB', blurb: 'Sequential', seed: null },
-      { id: 'ab2', name: 'AB-2', blurb: 'Random', seed: 0xab2001 },
-      { id: 'ab3', name: 'AB-3', blurb: 'Random', seed: 0xab3002 },
-      { id: 'ab4', name: 'AB-4', blurb: 'Random', seed: 0xab4003 }
+      { id: 'ab', name: 'AB', blurb: 'Sequential', seed: null, logoClass: 'logo-ab' },
+      { id: 'ab2', name: 'AB-2', blurb: 'Random', seed: 0xab2001, logoClass: 'logo-ab2' },
+      { id: 'ab3', name: 'AB-3', blurb: 'Random', seed: 0xab3002, logoClass: 'logo-ab3' },
+      { id: 'ab4', name: 'AB-4', blurb: 'Random', seed: 0xab4003, logoClass: 'logo-ab4' }
     ];
 
     let library = [];
@@ -508,6 +566,7 @@
     const titleEl = document.getElementById('title');
     const detailEl = document.getElementById('detail');
     const channelEl = document.getElementById('channel');
+    const stationLogoEl = document.getElementById('stationLogo');
     const startBtn = document.getElementById('start');
     const resyncBtn = document.getElementById('resync');
     const prevBtn = document.getElementById('prev');
@@ -761,6 +820,7 @@
       const changed = tunedStationId !== stationId;
       tunedStationId = stationId;
       markTunedRow();
+      updateStationLogo();
       if (mode !== 'channel') return;
       if (changed || (opts && opts.force)) {
         currentIndex = null;
@@ -776,6 +836,19 @@
     function stationLabel(stationId) {
       const station = STATIONS.find((s) => s.id === stationId);
       return station ? station.name : stationId;
+    }
+
+    function stationById(stationId) {
+      return STATIONS.find((s) => s.id === stationId) || STATIONS[0];
+    }
+
+    function updateStationLogo() {
+      if (!stationLogoEl) return;
+      const station = stationById(tunedStationId);
+      stationLogoEl.className = 'station-logo channel-only ' + station.logoClass;
+      stationLogoEl.textContent = station.name;
+      stationLogoEl.setAttribute('aria-label', 'Station ' + station.name);
+      stationLogoEl.removeAttribute('aria-hidden');
     }
 
     function clipTitle(item) {
@@ -909,7 +982,7 @@
         stationEl.setAttribute('aria-selected', station.id === tunedStationId ? 'true' : 'false');
         stationEl.title = 'Tune to ' + station.name;
         const nameEl = document.createElement('div');
-        nameEl.className = 'guide-station-name';
+        nameEl.className = 'guide-station-name ' + station.logoClass;
         nameEl.textContent = station.name;
         const blurbEl = document.createElement('div');
         blurbEl.className = 'guide-station-blurb';
@@ -1263,6 +1336,7 @@
       if (mode === 'channel') {
         screenLocked = true;
         applyLock();
+        updateStationLogo();
         if (syncTimer) clearInterval(syncTimer);
         syncTimer = null;
         startGuideTimer();
@@ -1476,6 +1550,7 @@
       const hours = (totalLoop / 3600).toFixed(1);
       setStatus(`Loaded ${library.length} clips · ${hours}h loop · 4 stations`);
       renderPlaylist();
+      updateStationLogo();
       if (mode === 'channel') startGuideTimer();
       const tag = document.createElement('script');
       tag.src = 'https://www.youtube.com/iframe_api';
