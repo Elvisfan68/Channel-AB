@@ -1048,14 +1048,6 @@
       "estimated": true
     },
     {
-      "id": "Z5zYR65NWRM",
-      "date": "1966-10-08",
-      "guests": "Mel Carter / Roy Head",
-      "desc": "DNC[Johnny Rivers - Poor Side Of Town]",
-      "duration": 202,
-      "estimated": true
-    },
-    {
       "id": "zdY3Q6pPkBc",
       "date": "1966-10-15",
       "guests": "Stevie Wonder / Jackie DeShannon",
@@ -1103,8 +1095,7 @@
       "date": "1966-11-12",
       "guests": "Count Five / Fantastic Johnny C.",
       "desc": "DNC[The Count Five - Peace Of Mind]",
-      "duration": 202,
-      "estimated": true
+      "duration": 195
     },
     {
       "id": "MvVfjEo-e3o",
@@ -1112,14 +1103,6 @@
       "guests": "Otis Redding / The Music Machine",
       "desc": "INT[The Music Machine]",
       "duration": 67,
-      "estimated": true
-    },
-    {
-      "id": "7HfwhTfC1-8",
-      "date": "1966-12-03",
-      "guests": "Otis Redding / The Music Machine",
-      "desc": "PFM[The Music Machine - Talk Talk]",
-      "duration": 158,
       "estimated": true
     },
     {
@@ -1223,14 +1206,6 @@
       "duration": 218
     },
     {
-      "id": "co68BgnU1uw",
-      "date": "1967-01-14",
-      "guests": "The Youngbloods / Mike Williams",
-      "desc": "DNC[Four Tops - Standing in the Shadows of Love]",
-      "duration": 202,
-      "estimated": true
-    },
-    {
       "id": "_UglHxYmdBk",
       "date": "1967-01-14",
       "guests": "The Youngbloods / Mike Williams",
@@ -1242,8 +1217,7 @@
       "date": "1967-01-14",
       "guests": "The Youngbloods / Mike Williams",
       "desc": "DNC[The Royal Guardsmen - Snoopy Vs. the Red Baron]",
-      "duration": 202,
-      "estimated": true
+      "duration": 258
     },
     {
       "id": "4ItYyj1SaTs",
@@ -1257,8 +1231,7 @@
       "date": "1967-01-21",
       "guests": "Buffalo Springfield / Otis Redding",
       "desc": "DNC[Otis Redding \u2013 Try A Little Tenderness]",
-      "duration": 202,
-      "estimated": true
+      "duration": 290
     },
     {
       "id": "rNwTnCjsB7s",
@@ -1281,8 +1254,7 @@
       "date": "1967-01-21",
       "guests": "Buffalo Springfield / Otis Redding",
       "desc": "INT[Otis Redding]",
-      "duration": 67,
-      "estimated": true
+      "duration": 105
     },
     {
       "id": "RPJo9FOhajg",
@@ -1351,8 +1323,7 @@
       "date": "1967-02-04",
       "guests": "Tommy Roe / Young-Holt Trio",
       "desc": "DNC[The Spencer Davis Group - Gimme Some Lovin] ~ colorized",
-      "duration": 202,
-      "estimated": true
+      "duration": 176
     },
     {
       "id": "XVcpTE_E5hs",
@@ -1412,8 +1383,7 @@
       "date": "1967-02-04",
       "guests": "Tommy Roe / Young-Holt Trio",
       "desc": "DNC[The 5th Dimension - Go Where You Wanna Go]",
-      "duration": 202,
-      "estimated": true
+      "duration": 219
     },
     {
       "id": "FZ95F1-JoNE",
@@ -1428,8 +1398,7 @@
       "date": "1967-02-11",
       "guests": "Mojo Men / Jimmy Castor",
       "desc": "DNC[Marvin Gaye & Kim Weston - It Takes Two]",
-      "duration": 202,
-      "estimated": true
+      "duration": 250
     },
     {
       "id": "TdbN2rgBORA",
@@ -1452,8 +1421,7 @@
       "date": "1967-02-11",
       "guests": "Mojo Men / Jimmy Castor",
       "desc": "DNC[Dance Contest]",
-      "duration": 202,
-      "estimated": true
+      "duration": 345
     },
     {
       "id": "K9U_b0VT9SQ",
@@ -1495,20 +1463,11 @@
       "duration": 106
     },
     {
-      "id": "nQYK4jVBSRA",
-      "date": "1967-03-11",
-      "guests": "The Beatles (music videos)",
-      "desc": "RXN[Beatles vs Monkees]",
-      "duration": 152,
-      "estimated": true
-    },
-    {
       "id": "nDG4qfF3Ov4",
       "date": "1967-03-11",
       "guests": "The Beatles (music videos)",
       "desc": "RXN[Strawberry Fields Forever]",
-      "duration": 152,
-      "estimated": true
+      "duration": 267
     },
     {
       "id": "Xl-ugC6EHGs",
@@ -1523,8 +1482,7 @@
       "date": "1967-03-18",
       "guests": "Marvin Gaye / The Hard Times",
       "desc": "INT[The Hard Times]",
-      "duration": 67,
-      "estimated": true
+      "duration": 137
     },
     {
       "id": "6gHU-_gkPG4",
@@ -1539,8 +1497,7 @@
       "date": "1967-04-01",
       "guests": "The Turtles / Freddy Cannon",
       "desc": "PFM[Freddy Cannon - Maverick's Flat]",
-      "duration": 158,
-      "estimated": true
+      "duration": 260
     },
     {
       "id": "z3jVHDnngX4",
@@ -1578,8 +1535,7 @@
       "date": "1967-04-01",
       "guests": "The Turtles / Freddy Cannon",
       "desc": "FBC",
-      "duration": 152,
-      "estimated": true
+      "duration": 2308
     },
     {
       "id": "Kf5UrHXqLOE",
@@ -1594,16 +1550,14 @@
       "date": "1967-04-01",
       "guests": "The Turtles / Freddy Cannon",
       "desc": "DNC[The Four Tops - Bernadette]",
-      "duration": 202,
-      "estimated": true
+      "duration": 267
     },
     {
       "id": "Mk1M8pyk-XI",
       "date": "1967-04-01",
       "guests": "The Turtles / Freddy Cannon",
       "desc": "INT[Sonny Turner];DNC[The Platters - With This Ring]",
-      "duration": 67,
-      "estimated": true
+      "duration": 339
     },
     {
       "id": "A4aorh4NiVY",
@@ -1626,16 +1580,14 @@
       "date": "1967-04-01",
       "guests": "The Turtles / Freddy Cannon",
       "desc": "INT[The Turtles]",
-      "duration": 67,
-      "estimated": true
+      "duration": 50
     },
     {
       "id": "QE0cLYeCXN4",
       "date": "1967-04-01",
       "guests": "The Turtles / Freddy Cannon",
       "desc": "DNC[American Bandstand 1967 The Four Tops on April Fools Day]",
-      "duration": 202,
-      "estimated": true
+      "duration": 267
     },
     {
       "id": "VbEEMd4aDno",
@@ -1784,16 +1736,14 @@
       "date": "1967-04-29",
       "guests": "Brenton Wood / Don Grady & Yellow Balloon",
       "desc": "DNC[American Bandstand 1967 The Yellow Balloon]",
-      "duration": 202,
-      "estimated": true
+      "duration": 243
     },
     {
       "id": "uRdPXaoRq2o",
       "date": "1967-05-06",
       "guests": "Electric Prunes / Brenda Holloway",
       "desc": "DNC[Ronnie Dove - My Babe]",
-      "duration": 202,
-      "estimated": true
+      "duration": 244
     },
     {
       "id": "cFPE8vZXxBo",
@@ -1816,8 +1766,7 @@
       "date": "1967-05-06",
       "guests": "Electric Prunes / Brenda Holloway",
       "desc": "DNC[The Supremes - The Happening]",
-      "duration": 202,
-      "estimated": true
+      "duration": 182
     },
     {
       "id": "fcLeTMluGyk",
@@ -1896,8 +1845,7 @@
       "date": "1967-05-06",
       "guests": "Electric Prunes / Brenda Holloway",
       "desc": "DNC[The Supremes - The Happening]",
-      "duration": 202,
-      "estimated": true
+      "duration": 182
     },
     {
       "id": "WJ-4hXtBlSc",
@@ -1920,8 +1868,7 @@
       "date": "1967-05-13",
       "guests": "Jerry Butler / The Merry-Go-Round",
       "desc": "FBC[Part 2]",
-      "duration": 1490,
-      "estimated": true
+      "duration": 1325
     },
     {
       "id": "X-YleM48968",
@@ -1952,14 +1899,6 @@
       "date": "1967-05-13",
       "guests": "Jerry Butler / The Merry-Go-Round",
       "desc": "DNC[ The Merry Go Round \u2013 Live]",
-      "duration": 202,
-      "estimated": true
-    },
-    {
-      "id": "KfEhQBLKmec",
-      "date": "1967-05-13",
-      "guests": "Jerry Butler / The Merry-Go-Round",
-      "desc": "DNC[The Dave Clark 5 - You Got What it Takes]",
       "duration": 202,
       "estimated": true
     },
@@ -1996,20 +1935,11 @@
       "estimated": true
     },
     {
-      "id": "roZN_ncoYSQ",
-      "date": "1967-05-13",
-      "guests": "Jerry Butler / The Merry-Go-Round",
-      "desc": "DNC[James & Bobby Purify - Shake A Tail Feather]",
-      "duration": 202,
-      "estimated": true
-    },
-    {
       "id": "qWBtD8F_ztE",
       "date": "1967-05-20",
       "guests": "The Seeds / The Alan Price Set (on film)",
       "desc": "INT[The Seeds]",
-      "duration": 67,
-      "estimated": true
+      "duration": 30
     },
     {
       "id": "MCaknpCLAh0",
@@ -2048,8 +1978,7 @@
       "date": "1967-05-27",
       "guests": "The Buckinghams",
       "desc": "FBC[Part 2]",
-      "duration": 1490,
-      "estimated": true
+      "duration": 1476
     },
     {
       "id": "IGGZlX30W6M",
@@ -2080,8 +2009,7 @@
       "date": "1967-05-27",
       "guests": "The Buckinghams",
       "desc": "DNC[The Young Rascal - Groovin]",
-      "duration": 202,
-      "estimated": true
+      "duration": 300
     },
     {
       "id": "pojCi-aJsqY",
@@ -2144,16 +2072,7 @@
       "date": "1967-06-03",
       "guests": "Jefferson Airplane",
       "desc": "DNC[Paul Revere & the Raiders - Him or Me]",
-      "duration": 202,
-      "estimated": true
-    },
-    {
-      "id": "xoDjClus8gc",
-      "date": "1967-06-03",
-      "guests": "Jefferson Airplane",
-      "desc": "FBC",
-      "duration": 152,
-      "estimated": true
+      "duration": 173
     },
     {
       "id": "u-wh1rYUSAI",
@@ -2192,8 +2111,7 @@
       "date": "1967-06-03",
       "guests": "Jefferson Airplane",
       "desc": "DNC[Various]",
-      "duration": 202,
-      "estimated": true
+      "duration": 976
     },
     {
       "id": "y0UNS-H4MuE",
@@ -2256,8 +2174,7 @@
       "date": "1967-06-10",
       "guests": "The Grass Roots / ? and the Mysterians",
       "desc": "DNC[The Five Americans - Sound of Love]",
-      "duration": 202,
-      "estimated": true
+      "duration": 148
     },
     {
       "id": "amv-tnZbAlg",
@@ -2280,16 +2197,14 @@
       "date": "1967-06-10",
       "guests": "The Grass Roots / ? and the Mysterians",
       "desc": "FBC",
-      "duration": 152,
-      "estimated": true
+      "duration": 2063
     },
     {
       "id": "zelD8YE3xes",
       "date": "1967-06-17",
       "guests": "Johnny Rivers / Don & the Goodtimes",
       "desc": "INT[Hollywood Hotline];DNC[Marvin Gaye & Tammi Terrell - Ain't No Mountain High Enough]",
-      "duration": 67,
-      "estimated": true
+      "duration": 223
     },
     {
       "id": "2IYRbK-ihmk",
@@ -2336,8 +2251,7 @@
       "date": "1967-07-01",
       "guests": "The Ventures / Tina Turner",
       "desc": "RCL[John Lennon \u2013 Rolls Royce];DNC[Johnny Rivers \u2013 The Tracks of My Tears]",
-      "duration": 152,
-      "estimated": true
+      "duration": 301
     },
     {
       "id": "7LFCsZErPOc",
@@ -2360,8 +2274,7 @@
       "date": "1967-07-01",
       "guests": "The Ventures / Tina Turner",
       "desc": "PFM[The Ventures - Vibrations]",
-      "duration": 158,
-      "estimated": true
+      "duration": 189
     },
     {
       "id": "LI2i02BD1Tg",
@@ -2376,8 +2289,7 @@
       "date": "1967-07-08",
       "guests": "The Five Americans / Donna Loren",
       "desc": "PFM[The Five Americans - Western Union] ~ date likely uncorrect",
-      "duration": 158,
-      "estimated": true
+      "duration": 207
     },
     {
       "id": "ydXCVNBCLDU",
@@ -2400,8 +2312,7 @@
       "date": "1967-07-22",
       "guests": "The Doors / The Bee Gees (on film)",
       "desc": "INT[The Doors]",
-      "duration": 67,
-      "estimated": true
+      "duration": 115
     },
     {
       "id": "9lEzSbcQHjU",
@@ -2432,8 +2343,7 @@
       "date": "1967-07-22",
       "guests": "The Doors / The Bee Gees (on film)",
       "desc": "PFM[The Doors - Light My Fire]",
-      "duration": 158,
-      "estimated": true
+      "duration": 165
     },
     {
       "id": "ouMhk5gke-M",
@@ -2448,8 +2358,7 @@
       "date": "1967-07-29",
       "guests": "The Byrds / The Forum",
       "desc": "DNC[The Byrds- Lady Friend]",
-      "duration": 202,
-      "estimated": true
+      "duration": 150
     },
     {
       "id": "EcxiEpG5NCk",
@@ -2472,8 +2381,7 @@
       "date": "1967-08-26",
       "guests": "Leonard Nimoy / Bobby Vee",
       "desc": "DNC[Bobby Vee - Come Back When You Grow Up]",
-      "duration": 202,
-      "estimated": true
+      "duration": 166
     },
     {
       "id": "6xoLgkPqqsU",
@@ -2508,20 +2416,11 @@
       "estimated": true
     },
     {
-      "id": "5dtc7-RVrPw",
-      "date": "1967-09-09",
-      "guests": "Ravi Shankar / Brenton Wood (series now in COLOR)",
-      "desc": "PFM[Brenton Wood - The Oogum Boogum Song]",
-      "duration": 158,
-      "estimated": true
-    },
-    {
       "id": "ASeHedPunL4",
       "date": "1967-09-16",
       "guests": "Brenda Holloway / Lewis & Clarke Expedition",
       "desc": "INT[Lewis and Clark Expedition]",
-      "duration": 67,
-      "estimated": true
+      "duration": 130
     },
     {
       "id": "-0UMuqfc6ek",
@@ -2576,16 +2475,14 @@
       "date": "1967-09-23",
       "guests": "Strawberry Alarm Clock / Steve Alaimo",
       "desc": "DNC[The Young Rascals - How Can I Be Sure]",
-      "duration": 202,
-      "estimated": true
+      "duration": 308
     },
     {
       "id": "5G9VzjItloA",
       "date": "1967-09-23",
       "guests": "Strawberry Alarm Clock / Steve Alaimo",
       "desc": "FBC",
-      "duration": 152,
-      "estimated": true
+      "duration": 3461
     },
     {
       "id": "1i0WIsY6faI",
@@ -2616,8 +2513,7 @@
       "date": "1967-09-30",
       "guests": "The Grass Roots / Watts 103rd Street Rhythm Band",
       "desc": "DNC[The Mamas & the Papas - Twelve Thirty (Young Girls Are Coming To The Canyon)]",
-      "duration": 202,
-      "estimated": true
+      "duration": 162
     },
     {
       "id": "5mIrgHLSljY",
@@ -2632,8 +2528,7 @@
       "date": "1967-09-30",
       "guests": "The Grass Roots / Watts 103rd Street Rhythm Band",
       "desc": "PFM[Watts 103rd Street Rhythm Band - Spreadin' Honey]",
-      "duration": 158,
-      "estimated": true
+      "duration": 253
     },
     {
       "id": "W_tiqCYW6Co",
@@ -2648,8 +2543,7 @@
       "date": "1967-10-07",
       "guests": "The Merry-Go-Round",
       "desc": "DNC[Brenton Wood - Gimme Little Sign];DNC[Paul Revere & the Raiders - I Had A Dream]",
-      "duration": 202,
-      "estimated": true
+      "duration": 219
     },
     {
       "id": "w7nv5xqVmY4",
@@ -2664,8 +2558,7 @@
       "date": "1967-10-07",
       "guests": "The Merry-Go-Round",
       "desc": "DNC[Rate A Record]",
-      "duration": 202,
-      "estimated": true
+      "duration": 412
     },
     {
       "id": "QDk43bk1ZIU",
@@ -2704,8 +2597,7 @@
       "date": "1967-10-07",
       "guests": "The Merry-Go-Round",
       "desc": "PFM[The Merry-Go-Round - On Your Way Out]",
-      "duration": 158,
-      "estimated": true
+      "duration": 185
     },
     {
       "id": "FHGuPqsT0Zs",
@@ -2737,14 +2629,6 @@
       "guests": "The Grass Roots (Repeat from 30Sep67)",
       "desc": "DNC[The Box Tops - The Letter]",
       "duration": 202,
-      "estimated": true
-    },
-    {
-      "id": "ph8mCFOcPBQ",
-      "date": "1967-10-21",
-      "guests": "The Grass Roots (Repeat from 30Sep67)",
-      "desc": "SPT[Tommy Roe - Sweet Pea]",
-      "duration": 224,
       "estimated": true
     },
     {
@@ -2784,8 +2668,7 @@
       "date": "1967-11-11",
       "guests": "Van Morrison / Little Dion",
       "desc": "DNC[Gladys Knight & The Pips - I Heard It Through The Grapevine]",
-      "duration": 202,
-      "estimated": true
+      "duration": 145
     },
     {
       "id": "JFQOHevnY0k",
@@ -2864,8 +2747,7 @@
       "date": "1967-11-11",
       "guests": "Van Morrison / Little Dion",
       "desc": "INT[Van Morrison]",
-      "duration": 67,
-      "estimated": true
+      "duration": 38
     },
     {
       "id": "jIqu0HcoH5o",
@@ -2920,8 +2802,7 @@
       "date": "1967-12-16",
       "guests": "Pink Floyd / The American Breed",
       "desc": "INT[Pink Floyd]",
-      "duration": 67,
-      "estimated": true
+      "duration": 93
     },
     {
       "id": "waxbw2XkZL8",
@@ -2944,8 +2825,7 @@
       "date": "1967-12-23",
       "guests": "The Beatles (on film) / Bruce Channel",
       "desc": "INT[Bruce Channel]",
-      "duration": 67,
-      "estimated": true
+      "duration": 76
     },
     {
       "id": "jlaSb71oNiA",
@@ -2968,16 +2848,14 @@
       "date": "1967-12-23",
       "guests": "The Beatles (on film) / Bruce Channel",
       "desc": "DNC[The Doors \u2013 Love Me Two Times] ~ Unclear",
-      "duration": 202,
-      "estimated": true
+      "duration": 167
     },
     {
       "id": "gHaRMulgdz8",
       "date": "1967-12-30",
       "guests": "The Who (on film) / The Rose Garden",
       "desc": "DNC[The Monkees - I'm A Believer]",
-      "duration": 202,
-      "estimated": true
+      "duration": 176
     },
     {
       "id": "hQB2ZG7BhRg",
@@ -3104,16 +2982,7 @@
       "date": "1968-01-13",
       "guests": "The Box Tops / Jimmie Rodgers",
       "desc": "DNC[Diana Ross & the Supremes - In & Out of Love]",
-      "duration": 202,
-      "estimated": true
-    },
-    {
-      "id": "rY_5eZjuawI",
-      "date": "1968-01-13",
-      "guests": "The Box Tops / Jimmie Rodgers",
-      "desc": "DNC[Jay and the Techniques - Strawberry Shortcake]",
-      "duration": 202,
-      "estimated": true
+      "duration": 429
     },
     {
       "id": "aOiMbDeZHwA",
@@ -3128,8 +2997,7 @@
       "date": "1968-01-13",
       "guests": "The Box Tops / Jimmie Rodgers",
       "desc": "PFM[The Boxtops - The Letter]",
-      "duration": 158,
-      "estimated": true
+      "duration": 459
     },
     {
       "id": "Rlk_S5gSax8",
@@ -3144,8 +3012,7 @@
       "date": "1968-01-13",
       "guests": "The Box Tops / Jimmie Rodgers",
       "desc": "DNC[The Box Tops \u2013 Neon Rainbow]",
-      "duration": 202,
-      "estimated": true
+      "duration": 199
     },
     {
       "id": "J8qnd5mlOek",
@@ -3160,8 +3027,7 @@
       "date": "1968-02-03",
       "guests": "James Brown / Marva Whitney",
       "desc": "DNC[Whitney - Unwind Yourself]",
-      "duration": 202,
-      "estimated": true
+      "duration": 338
     },
     {
       "id": "p9xXnR2X86U",
@@ -3216,8 +3082,7 @@
       "date": "1968-02-17",
       "guests": "The Music Explosion",
       "desc": "DNC[Herman's Hermits - I Can Take Or Leave Your Loving]",
-      "duration": 202,
-      "estimated": true
+      "duration": 268
     },
     {
       "id": "bfkbASAp8Q4",
@@ -3296,16 +3161,14 @@
       "date": "1968-03-09",
       "guests": "1910 Fruitgum Co. / Brenton Wood",
       "desc": "DNC[Aretha Franklin - (Sweet Sweet Baby) Since You've Been Gone]",
-      "duration": 202,
-      "estimated": true
+      "duration": 184
     },
     {
       "id": "UNdqepvSH7Y",
       "date": "1968-03-09",
       "guests": "1910 Fruitgum Co. / Brenton Wood",
       "desc": "DNC[The Box Tops - Cry Like A Baby]",
-      "duration": 202,
-      "estimated": true
+      "duration": 179
     },
     {
       "id": "dMq6mZvoHBI",
@@ -3328,8 +3191,7 @@
       "date": "1968-03-09",
       "guests": "1910 Fruitgum Co. / Brenton Wood",
       "desc": "PFM[Brenton Wood - Lovey Dovey Kinda Lovin]",
-      "duration": 158,
-      "estimated": true
+      "duration": 116
     },
     {
       "id": "WHBWoWrt8oo",
@@ -3344,8 +3206,7 @@
       "date": "1968-03-23",
       "guests": "Boyce & Hart / The Sunshine Company",
       "desc": "INT[The Sunshine Company]",
-      "duration": 67,
-      "estimated": true
+      "duration": 124
     },
     {
       "id": "tDEeo5gwEP0",
@@ -3376,8 +3237,7 @@
       "date": "1968-04-27",
       "guests": "The Young Rascals (on film)",
       "desc": "FBC",
-      "duration": 152,
-      "estimated": true
+      "duration": 2726
     },
     {
       "id": "XWV4Ghjn8ZM",
@@ -3408,8 +3268,7 @@
       "date": "1968-04-27",
       "guests": "The Young Rascals (on film)",
       "desc": "DNC[Gary Puckett & the Union Gap - Young Girl]",
-      "duration": 202,
-      "estimated": true
+      "duration": 240
     },
     {
       "id": "ITlysskeznk",
@@ -3424,8 +3283,7 @@
       "date": "1968-04-27",
       "guests": "The Young Rascals (on film)",
       "desc": "PFM[Tommy Boyce & Bobby Hart - Alice Long]",
-      "duration": 158,
-      "estimated": true
+      "duration": 182
     },
     {
       "id": "glalDSSVHUo",
@@ -3448,8 +3306,7 @@
       "date": "1968-04-27",
       "guests": "The Young Rascals (on film)",
       "desc": "DNC[The Young Rscals, The Who]",
-      "duration": 202,
-      "estimated": true
+      "duration": 493
     },
     {
       "id": "xWowDaP6jbs",
@@ -3512,24 +3369,21 @@
       "date": "1968-06-15",
       "guests": "B.J. Thomas / The People",
       "desc": "INT[The People]",
-      "duration": 67,
-      "estimated": true
+      "duration": 101
     },
     {
       "id": "u4yO35qJxUU",
       "date": "1968-06-22",
       "guests": "Merilee Rush / Albert King",
       "desc": "PFM[Merilee Rush - Angel of the Morning]",
-      "duration": 158,
-      "estimated": true
+      "duration": 186
     },
     {
       "id": "Ok0_IrJevHE",
       "date": "1968-07-13",
       "guests": "Merilee Rush/ Paul Revere & The Raiders",
       "desc": "PFM[Brenton Woods \u2013 You Got It]",
-      "duration": 158,
-      "estimated": true
+      "duration": 121
     },
     {
       "id": "kHcBB0g4mLo",
@@ -3560,160 +3414,126 @@
       "date": "1968-08-17",
       "guests": "The American Breed",
       "desc": "DNC[The Silhouettes - Get A Job]",
-      "duration": 202,
-      "estimated": true
+      "duration": 202
     },
     {
       "id": "wSSM-1JTVbU",
       "date": "1968-08-17",
       "guests": "The American Breed",
       "desc": "DNC[Cozy Cole - Topsy Part 2]",
-      "duration": 202,
-      "estimated": true
+      "duration": 382
     },
     {
       "id": "hEHb3oHJ_OI",
       "date": "1968-08-17",
       "guests": "The American Breed",
       "desc": "DNC[Jan & Dean - Surf City]",
-      "duration": 202,
-      "estimated": true
+      "duration": 222
     },
     {
       "id": "VTJ3PFZdJgM",
       "date": "1968-08-17",
       "guests": "The American Breed",
       "desc": "FBC",
-      "duration": 152,
-      "estimated": true
+      "duration": 3273
     },
     {
       "id": "aEGMm0Dgsbs",
       "date": "1968-08-17",
       "guests": "The American Breed",
       "desc": "DNC[The Diamonds - The Stroll]",
-      "duration": 202,
-      "estimated": true
+      "duration": 187
     },
     {
       "id": "stfm_K826jQ",
       "date": "1968-08-17",
       "guests": "The American Breed",
       "desc": "DNC[Joey Dee and the Starliters - Shout (Part 1)]",
-      "duration": 202,
-      "estimated": true
+      "duration": 222
     },
     {
       "id": "ew4SM8OodTY",
       "date": "1968-08-17",
       "guests": "The American Breed",
       "desc": "SPT[Martha and the Vandellas - Jimmy Mack]",
-      "duration": 224,
-      "estimated": true
+      "duration": 310
     },
     {
       "id": "qjLItWAQVpk",
       "date": "1968-09-07",
       "guests": "The Grass Roots / Patti Drew",
       "desc": "INT[Patti Drew]",
-      "duration": 67,
-      "estimated": true
+      "duration": 86
     },
     {
       "id": "tuMNqrHUntY",
       "date": "1968-09-07",
       "guests": "The Grass Roots / Patti Drew",
       "desc": "INT[Patti Drew]",
-      "duration": 67,
-      "estimated": true
+      "duration": 86
     },
     {
       "id": "nvdEhM6UnYA",
       "date": "1968-09-07",
       "guests": "The Grass Roots / Patti Drew",
       "desc": "PFM[Patti Drew - Workin on a Groovy Thing]",
-      "duration": 158,
-      "estimated": true
+      "duration": 185
     },
     {
       "id": "aDgdWTn1tNI",
       "date": "1968-09-14",
       "guests": "O.C. Smith",
       "desc": "INT[OC Smith]",
-      "duration": 67,
-      "estimated": true
+      "duration": 81
     },
     {
       "id": "5Pvi7cBXFAo",
       "date": "1968-09-14",
       "guests": "O.C. Smith",
       "desc": "INT[OC Smith]",
-      "duration": 67,
-      "estimated": true
-    },
-    {
-      "id": "DwG2l3rkfZg",
-      "date": "1968-09-21",
-      "guests": "Jay & the Techniques / Jeannie C. Riley",
-      "desc": "INT[Jay and the Techniques]",
-      "duration": 67,
-      "estimated": true
+      "duration": 81
     },
     {
       "id": "OZ_Orzio9oY",
       "date": "1968-09-28",
       "guests": "Clarence Carter",
       "desc": "INT[Clarence Carter]",
-      "duration": 67,
-      "estimated": true
+      "duration": 87
     },
     {
       "id": "6z6au2SXEn8",
       "date": "1968-10-05",
       "guests": "Iron Butterfly / Eddie Floyd",
       "desc": "INT[Al Wilson];DNC[Al Wilson - The Snake]",
-      "duration": 67,
-      "estimated": true
+      "duration": 311
     },
     {
       "id": "35E707eTQyk",
       "date": "1968-10-05",
       "guests": "Iron Butterfly / Eddie Floyd",
       "desc": "DNC[Marvin Gaye - Chained]",
-      "duration": 202,
-      "estimated": true
+      "duration": 186
     },
     {
       "id": "UxOu8nuixHI",
       "date": "1968-10-05",
       "guests": "Iron Butterfly / Eddie Floyd",
       "desc": "FBC",
-      "duration": 152,
-      "estimated": true
+      "duration": 2283
     },
     {
       "id": "AqvX-1SCyoA",
       "date": "1968-10-05",
       "guests": "Iron Butterfly / Eddie Floyd",
       "desc": "INT[Eddie Floyd]",
-      "duration": 67,
-      "estimated": true
+      "duration": 70
     },
     {
       "id": "M-SAj0F1pYY",
       "date": "1968-10-05",
       "guests": "Iron Butterfly / Eddie Floyd",
       "desc": "INT[Eddie Floyd]",
-      "duration": 67,
-      "estimated": true
-    },
-    {
-      "id": "-TpB0RSFRpw",
-      "date": "1968-10-05",
-      "guests": "Iron Butterfly / Eddie Floyd",
-      "desc": "PFM[Eddie Floyd - Knock On Wood]",
-      "duration": 158,
-      "estimated": true
+      "duration": 70
     },
     {
       "id": "GEwVNBbiJb4",
@@ -3728,40 +3548,35 @@
       "date": "1968-10-12",
       "guests": "Johnny Nash / The Association",
       "desc": "DNC[Cliff Nobles & Co. - Horse Fever]",
-      "duration": 202,
-      "estimated": true
+      "duration": 237
     },
     {
       "id": "EX2-GPoJSks",
       "date": "1968-10-12",
       "guests": "Johnny Nash / The Association",
       "desc": "DNC[Big Brother & the Holding Company - Piece of My Heart]",
-      "duration": 202,
-      "estimated": true
+      "duration": 179
     },
     {
       "id": "yCqAn9H0W18",
       "date": "1968-10-12",
       "guests": "Johnny Nash / The Association",
       "desc": "DNC[Gary Puckett & the Union Gap - Over You]",
-      "duration": 202,
-      "estimated": true
+      "duration": 193
     },
     {
       "id": "FGjw3h8PwVo",
       "date": "1968-10-12",
       "guests": "Johnny Nash / The Association",
       "desc": "DNC[Gary Puckett & the Union Gap]",
-      "duration": 202,
-      "estimated": true
+      "duration": 141
     },
     {
       "id": "4D5G_L-DrII",
       "date": "1968-10-12",
       "guests": "Johnny Nash / The Association",
       "desc": "FBC",
-      "duration": 152,
-      "estimated": true
+      "duration": 2824
     },
     {
       "id": "Ud4KFR2Oxys",
@@ -3776,144 +3591,126 @@
       "date": "1968-10-12",
       "guests": "Johnny Nash / The Association",
       "desc": "DNC[Day or Night School]",
-      "duration": 202,
-      "estimated": true
+      "duration": 203
     },
     {
       "id": "1_OJjpD9-K0",
       "date": "1968-10-12",
       "guests": "Johnny Nash / The Association",
       "desc": "DNC[The Vogues - My Special Angel]",
-      "duration": 202,
-      "estimated": true
+      "duration": 184
     },
     {
       "id": "ObO7A5KacTs",
       "date": "1969-04-12",
       "guests": "Mel Carter / The Yellow Payges",
       "desc": "DNC[The Yellow Payges - Never Put Away My Love for You]",
-      "duration": 202,
-      "estimated": true
+      "duration": 352
     },
     {
       "id": "MCSsVvlj6YA",
       "date": "1969-06-14",
       "guests": "Tony Joe White / Jerry Smith",
       "desc": "DNC[Tony Joe White - Polk Salad Annie]",
-      "duration": 202,
-      "estimated": true
+      "duration": 216
     },
     {
       "id": "sAjwrTNWTcQ",
       "date": "1969-06-21",
       "guests": "Tim Buckley",
       "desc": "PFM[Tim Buckley - The Train];INT[Tim Buckley]",
-      "duration": 158,
-      "estimated": true
+      "duration": 467
     },
     {
       "id": "GEyTY8-n9LA",
       "date": "1969-08-02",
       "guests": "Freddy Weller / Sandy Nelson / Underground Sunshine",
       "desc": "FBC",
-      "duration": 152,
-      "estimated": true
+      "duration": 2602
     },
     {
       "id": "x1yi9YB9Jv4",
       "date": "1969-08-02",
       "guests": "Freddy Weller / Sandy Nelson / Underground Sunshine",
       "desc": "DNC[Crosby, Stills & Nash - Marrakesh Express]",
-      "duration": 202,
-      "estimated": true
+      "duration": 256
     },
     {
       "id": "1JezqgsAN5Q",
       "date": "1969-08-02",
       "guests": "Freddy Weller / Sandy Nelson / Underground Sunshine",
       "desc": "DNC[Tony Joe White - Polk Salad Annie]",
-      "duration": 202,
-      "estimated": true
+      "duration": 234
     },
     {
       "id": "hrHiiemfbyU",
       "date": "1969-08-02",
       "guests": "Freddy Weller / Sandy Nelson / Underground Sunshine",
       "desc": "DNC[Danny Boyd - I Think It's Gonna Rain Today];DNC[The Elves - Walking in Different Circles]",
-      "duration": 202,
-      "estimated": true
+      "duration": 384
     },
     {
       "id": "KxlCTNY6rK8",
       "date": "1969-08-02",
       "guests": "Freddy Weller / Sandy Nelson / Underground Sunshine",
       "desc": "DNC[Stevie Wonder - My Cherie Amour]",
-      "duration": 202,
-      "estimated": true
+      "duration": 211
     },
     {
       "id": "P-s3cOPqoYo",
       "date": "1969-08-02",
       "guests": "Freddy Weller / Sandy Nelson / Underground Sunshine",
       "desc": "SPT[Creedence Clearwater Revival - Commotion]",
-      "duration": 224,
-      "estimated": true
+      "duration": 266
     },
     {
       "id": "DrErCGJm3yI",
       "date": "1969-08-02",
       "guests": "Freddy Weller / Sandy Nelson / Underground Sunshine",
       "desc": "DNC[Marvin Gaye - Too Busy Thinking About My Baby]",
-      "duration": 202,
-      "estimated": true
+      "duration": 559
     },
     {
       "id": "kosSeXD-ZQc",
       "date": "1969-08-02",
       "guests": "Freddy Weller / Sandy Nelson / Underground Sunshine",
       "desc": "DNC[The Guess Who - Laughing]",
-      "duration": 202,
-      "estimated": true
+      "duration": 168
     },
     {
       "id": "a7ulgYQ4-Us",
       "date": "1969-08-02",
       "guests": "Freddy Weller / Sandy Nelson / Underground Sunshine",
       "desc": "FBC",
-      "duration": 152,
-      "estimated": true
+      "duration": 2575
     },
     {
       "id": "oIQqu8I1FJQ",
       "date": "1969-08-02",
       "guests": "Freddy Weller / Sandy Nelson / Underground Sunshine",
       "desc": "DNC[Tony Joe White - Polk Salad Annie]",
-      "duration": 202,
-      "estimated": true
+      "duration": 232
     },
     {
       "id": "kXKCIc1iI6Y",
       "date": "1969-08-02",
       "guests": "Freddy Weller / Sandy Nelson / Underground Sunshine",
       "desc": "PFM[Underground Sunshine - Birthday]",
-      "duration": 158,
-      "estimated": true
+      "duration": 171
     },
     {
       "id": "hmyk45u8oUs",
       "date": "1969-08-02",
       "guests": "Freddy Weller / Sandy Nelson / Underground Sunshine",
       "desc": "DNC[Rate-a-Record]",
-      "duration": 202,
-      "estimated": true
+      "duration": 300
     },
     {
       "id": "esXlAUVNXTM",
       "date": "1969-08-02",
       "guests": "Freddy Weller / Sandy Nelson / Underground Sunshine",
       "desc": "DNC[Crosby, Stills & Nash - Marrakesh Express]",
-      "duration": 202,
-      "estimated": true
+      "duration": 256
     },
     {
       "id": "zT-38AVGOyI",
@@ -3928,112 +3725,98 @@
       "date": "1969-08-02",
       "guests": "Freddy Weller / Sandy Nelson / Underground Sunshine",
       "desc": "DNC[Dance Contest]",
-      "duration": 202,
-      "estimated": true
+      "duration": 531
     },
     {
       "id": "pq5CD99QUSc",
       "date": "1969-08-09",
       "guests": "Junior Walker & the All-Stars / Bobby Bare / The Clingers",
       "desc": "DNC[The Grass Roots - I'd Wait A Million Years]",
-      "duration": 202,
-      "estimated": true
+      "duration": 163
     },
     {
       "id": "f8mENUFS1y0",
       "date": "1969-08-09",
       "guests": "Junior Walker & the All-Stars / Bobby Bare / The Clingers",
       "desc": "DNC[Neil Diamond - Sweet Caroline]",
-      "duration": 202,
-      "estimated": true
+      "duration": 210
     },
     {
       "id": "5e5T1nK2iUw",
       "date": "1969-08-09",
       "guests": "Junior Walker & the All-Stars / Bobby Bare / The Clingers",
       "desc": "DNC[Gary Joe Cooper - Lovin' Is Believin];DNC[Chakras - Just With You]",
-      "duration": 202,
-      "estimated": true
+      "duration": 309
     },
     {
       "id": "q9c6MY5tpj4",
       "date": "1969-08-09",
       "guests": "Junior Walker & the All-Stars / Bobby Bare / The Clingers",
       "desc": "DNC[The Clingers & Mike Curb]",
-      "duration": 202,
-      "estimated": true
+      "duration": 714
     },
     {
       "id": "mt5RLJu7jOU",
       "date": "1969-08-09",
       "guests": "Junior Walker & the All-Stars / Bobby Bare / The Clingers",
       "desc": "PFM[All-Stars - Hip City]",
-      "duration": 158,
-      "estimated": true
+      "duration": 200
     },
     {
       "id": "x5gYBBL4rGk",
       "date": "1969-08-09",
       "guests": "Junior Walker & the All-Stars / Bobby Bare / The Clingers",
       "desc": "PFM[All Stars - What Does It Take]",
-      "duration": 158,
-      "estimated": true
+      "duration": 153
     },
     {
       "id": "Nts5b1fJK3g",
       "date": "1969-08-30",
       "guests": "Peaches & Herb / Brotherhood",
       "desc": "INT[Peaches and Herb]",
-      "duration": 67,
-      "estimated": true
+      "duration": 91
     },
     {
       "id": "zNLIOzcKsdA",
       "date": "1969-08-30",
       "guests": "Peaches & Herb / Brotherhood",
       "desc": "INT[Peaches and Herb]",
-      "duration": 67,
-      "estimated": true
+      "duration": 91
     },
     {
       "id": "PevFV3qAvQw",
       "date": "1969-09-06",
       "guests": "Edwin Hawkins Singers",
       "desc": "PFM[The Edwin Hawkins Singers - Oh Happy Day]",
-      "duration": 158,
-      "estimated": true
+      "duration": 317
     },
     {
       "id": "PA-0QfqypmI",
       "date": "1969-09-13",
       "guests": "Stevie Wonder / Smokey Robinson & the Miracles",
       "desc": "PFM[Stevie Wonder - I Was Made To Love Her]",
-      "duration": 158,
-      "estimated": true
+      "duration": 151
     },
     {
       "id": "hY4ut7xuocI",
       "date": "1969-09-13",
       "guests": "Stevie Wonder / Smokey Robinson & the Miracles",
       "desc": "DNC[Gladys Knight & the Pips - The Nitty Gritty]",
-      "duration": 202,
-      "estimated": true
+      "duration": 88
     },
     {
       "id": "xb-AoaPplVk",
       "date": "1969-09-13",
       "guests": "Stevie Wonder / Smokey Robinson & the Miracles",
       "desc": "SPT[Stevie Wonder - Angie Girl]",
-      "duration": 224,
-      "estimated": true
+      "duration": 234
     },
     {
       "id": "lWU2RDYPkyk",
       "date": "1969-09-13",
       "guests": "Stevie Wonder / Smokey Robinson & the Miracles",
       "desc": "DNC[Stevie Wonder \u2013 For Once in My Life]",
-      "duration": 202,
-      "estimated": true
+      "duration": 186
     },
     {
       "id": "ZDUgqsANgPQ",
@@ -4048,224 +3831,182 @@
       "date": "1969-09-13",
       "guests": "Stevie Wonder / Smokey Robinson & the Miracles",
       "desc": "INT[Stevie Wonder]",
-      "duration": 67,
-      "estimated": true
+      "duration": 97
     },
     {
       "id": "fuX00mxf8g0",
       "date": "1969-09-13",
       "guests": "Stevie Wonder / Smokey Robinson & the Miracles",
       "desc": "PFM[Stevie Wonder - For Once in My Life]",
-      "duration": 158,
-      "estimated": true
+      "duration": 185
     },
     {
       "id": "G91HxSde9FA",
       "date": "1969-09-13",
       "guests": "Stevie Wonder / Smokey Robinson & the Miracles",
       "desc": "PFM[Stevie Wonder - My Cherie Amour]",
-      "duration": 158,
-      "estimated": true
+      "duration": 182
     },
     {
       "id": "TWokLjdd0Q0",
       "date": "1969-09-13",
       "guests": "Stevie Wonder / Smokey Robinson & the Miracles",
       "desc": "SPT[]",
-      "duration": 224,
-      "estimated": true
+      "duration": 234
     },
     {
       "id": "R2AhqrP2flc",
       "date": "1969-09-13",
       "guests": "Stevie Wonder / Smokey Robinson & the Miracles",
       "desc": "INT[Stevie Wonder]",
-      "duration": 67,
-      "estimated": true
+      "duration": 108
     },
     {
       "id": "dSvtg6lLo98",
       "date": "1969-09-13",
       "guests": "Stevie Wonder / Smokey Robinson & the Miracles",
       "desc": "INT[Stevie Wonder]",
-      "duration": 67,
-      "estimated": true
+      "duration": 108
     },
     {
       "id": "n42DNIdLHHc",
       "date": "1969-09-20",
       "guests": "Creedence Clearwater Revival",
       "desc": "FBC",
-      "duration": 152,
-      "estimated": true
+      "duration": 1326
     },
     {
       "id": "fRq8_G0zdXw",
       "date": "1969-09-20",
       "guests": "Creedence Clearwater Revival",
       "desc": "SPT[Oliver - Jean]",
-      "duration": 224,
-      "estimated": true
+      "duration": 213
     },
     {
       "id": "BE-K3QqtBX4",
       "date": "1969-09-20",
       "guests": "Creedence Clearwater Revival",
       "desc": "DNC[Creedence Clearwater Revival]",
-      "duration": 202,
-      "estimated": true
+      "duration": 491
     },
     {
       "id": "AsSI3N7lHpE",
       "date": "1969-09-20",
       "guests": "Creedence Clearwater Revival",
       "desc": "PFM[Creedence Clearwater Revival - Tie Walker]",
-      "duration": 158,
-      "estimated": true
+      "duration": 294
     },
     {
       "id": "j-d1o4HMIiw",
       "date": "1969-09-20",
       "guests": "Creedence Clearwater Revival",
       "desc": "DNC[Oliver \u2013 Jean]",
-      "duration": 202,
-      "estimated": true
+      "duration": 1281
     },
     {
       "id": "Z_3MlZmo3gk",
       "date": "1969-09-20",
       "guests": "Creedence Clearwater Revival",
       "desc": "DNC[Creedence Clearwater Revival - Commotion]",
-      "duration": 202,
-      "estimated": true
+      "duration": 167
     },
     {
       "id": "fqmbdxkxil8",
       "date": "1969-09-20",
       "guests": "Creedence Clearwater Revival",
       "desc": "INT[Creedence Clearwater Revival]",
-      "duration": 67,
-      "estimated": true
-    },
-    {
-      "id": "dy_A8ZhupUk",
-      "date": "1969-09-20",
-      "guests": "Creedence Clearwater Revival",
-      "desc": "INT[Creedence Clearwater Revival]",
-      "duration": 67,
-      "estimated": true
+      "duration": 76
     },
     {
       "id": "mHlFHvMoCOc",
       "date": "1969-09-20",
       "guests": "Creedence Clearwater Revival",
       "desc": "INT[Creedence Clearwater Revival]",
-      "duration": 67,
-      "estimated": true
+      "duration": 76
     },
     {
       "id": "DZ8lnL6IFHE",
       "date": "1969-09-20",
       "guests": "Creedence Clearwater Revival",
       "desc": "PFM[The Archies - Sugar Sugar]",
-      "duration": 158,
-      "estimated": true
+      "duration": 263
     },
     {
       "id": "lpCmebMB_0s",
       "date": "1969-09-20",
       "guests": "Creedence Clearwater Revival",
       "desc": "PFM[Creedence Clearwater Revival \u2013 Proud Mary]",
-      "duration": 158,
-      "estimated": true
+      "duration": 163
     },
     {
       "id": "MPNgMrgah9o",
       "date": "1969-10-11",
       "guests": "The Grass Roots",
       "desc": "DNC[The Archies - Sugar Sugar]",
-      "duration": 202,
-      "estimated": true
+      "duration": 236
     },
     {
       "id": "JCcFwhMFz1Q",
       "date": "1969-10-11",
       "guests": "The Grass Roots",
       "desc": "PFM[The Grass Roots - Pain]",
-      "duration": 158,
-      "estimated": true
+      "duration": 236
     },
     {
       "id": "HF-ueBp7e9g",
       "date": "1969-10-11",
       "guests": "The Grass Roots",
       "desc": "FBC",
-      "duration": 152,
-      "estimated": true
+      "duration": 2374
     },
     {
       "id": "JY8_zZTi3-M",
       "date": "1969-10-11",
       "guests": "The Grass Roots",
       "desc": "DNC[The Temptations - I Can\u2019t Get Next To You]",
-      "duration": 202,
-      "estimated": true
+      "duration": 152
     },
     {
       "id": "hZUQ9miyHVQ",
       "date": "1969-10-11",
       "guests": "The Grass Roots",
       "desc": "DNC[The Archies \u2013 Sugar, Sugar]",
-      "duration": 202,
-      "estimated": true
+      "duration": 237
     },
     {
       "id": "9FNGEz8U_T4",
       "date": "1969-10-11",
       "guests": "The Grass Roots",
       "desc": "DNC[The Archies- Sugar, Sugar] ~ colorized",
-      "duration": 202,
-      "estimated": true
+      "duration": 228
     },
     {
       "id": "y56Gz3rdb5I",
       "date": "1969-10-11",
       "guests": "The Grass Roots",
       "desc": "DNC[The Archies - Sugar, Sugar]",
-      "duration": 202,
-      "estimated": true
-    },
-    {
-      "id": "wmETWo-3RpM",
-      "date": "1969-10-11",
-      "guests": "The Grass Roots",
-      "desc": "DNC[The Grass Roots]",
-      "duration": 202,
-      "estimated": true
+      "duration": 228
     },
     {
       "id": "RzmKDoc2SH0",
       "date": "1969-10-11",
       "guests": "The Grass Roots",
       "desc": "DNC[The Temptations]",
-      "duration": 202,
-      "estimated": true
+      "duration": 169
     },
     {
       "id": "lIoOt3BIHD4",
       "date": "1969-10-11",
       "guests": "The Grass Roots",
       "desc": "DNC[The Grass Roots]",
-      "duration": 202,
-      "estimated": true
+      "duration": 299
     },
     {
       "id": "yf26OYUXgRk",
       "date": "1969-10-11",
       "guests": "The Grass Roots",
       "desc": "DNC[The Winstons]",
-      "duration": 202,
-      "estimated": true
+      "duration": 143
     },
     {
       "id": "TlsGLR9tmSM",
@@ -4280,48 +4021,42 @@
       "date": "1969-11-08",
       "guests": "Cass Elliott",
       "desc": "DNC[Gladys Knight & the Pips - Friendship Train]",
-      "duration": 202,
-      "estimated": true
+      "duration": 222
     },
     {
       "id": "hRDlQaSuHQE",
       "date": "1969-11-08",
       "guests": "Cass Elliott",
       "desc": "DNC[R.B. Greaves - Take A Letter Maria]",
-      "duration": 202,
-      "estimated": true
+      "duration": 153
     },
     {
       "id": "yL0aq21YqKc",
       "date": "1969-11-08",
       "guests": "Cass Elliott",
       "desc": "FBC",
-      "duration": 152,
-      "estimated": true
+      "duration": 2477
     },
     {
       "id": "RqZmaGU46kY",
       "date": "1969-11-08",
       "guests": "Cass Elliott",
       "desc": "DNC[Three Dog Night - Eli's Coming]",
-      "duration": 202,
-      "estimated": true
+      "duration": 139
     },
     {
       "id": "38NwVfVhpIU",
       "date": "1969-11-08",
       "guests": "Cass Elliott",
       "desc": "SPT[Cass Elliot w/The Mamas & The Papas - Dream A Little Dream Of Me]",
-      "duration": 224,
-      "estimated": true
+      "duration": 298
     },
     {
       "id": "Xv2xTn9rUII",
       "date": "1969-11-08",
       "guests": "Cass Elliott",
       "desc": "FBC",
-      "duration": 152,
-      "estimated": true
+      "duration": 2434
     },
     {
       "id": "onii8H_mAHM",
@@ -4336,48 +4071,42 @@
       "date": "1969-11-08",
       "guests": "Cass Elliott",
       "desc": "INT[Mama Cass Elliot]",
-      "duration": 67,
-      "estimated": true
+      "duration": 144
     },
     {
       "id": "Phz3ZlNxOfU",
       "date": "1969-12-13",
       "guests": "Oliver",
       "desc": "PFM[Oliver]",
-      "duration": 158,
-      "estimated": true
+      "duration": 212
     },
     {
       "id": "j0FS-mcVuY4",
       "date": "1969-12-13",
       "guests": "Oliver",
       "desc": "PFM[Oliver - Who Will Buy?]",
-      "duration": 158,
-      "estimated": true
+      "duration": 170
     },
     {
       "id": "EmdvnMhIgww",
       "date": "1969-12-13",
       "guests": "Oliver",
       "desc": "PFM[Oliver - Jean]",
-      "duration": 158,
-      "estimated": true
+      "duration": 191
     },
     {
       "id": "t8_m7yy8rCc",
       "date": "1969-12-13",
       "guests": "Oliver",
       "desc": "PFM[Oliver \u2013 Sunday Morning]",
-      "duration": 158,
-      "estimated": true
+      "duration": 170
     },
     {
       "id": "Wal_TWHnsLw",
       "date": "1969-12-13",
       "guests": "Oliver",
       "desc": "DNC[Bobby Helms \u2013 Jingle Bell Rock]",
-      "duration": 202,
-      "estimated": true
+      "duration": 132
     },
     {
       "id": "vz3YwfSvbMA",
@@ -4392,232 +4121,203 @@
       "date": "1969-12-20",
       "guests": "Tommy Boyce & Bobby Hart / Kathy Garver",
       "desc": "DNC[The Chambers Brothers];DNC[Art & Honey]",
-      "duration": 202,
-      "estimated": true
+      "duration": 450
     },
     {
       "id": "RQh-uSQD9_U",
       "date": "1969-12-20",
       "guests": "Tommy Boyce & Bobby Hart / Kathy Garver",
       "desc": "FBC",
-      "duration": 152,
-      "estimated": true
+      "duration": 3539
     },
     {
       "id": "gzNUAbuvwBY",
       "date": "1969-12-20",
       "guests": "Tommy Boyce & Bobby Hart / Kathy Garver",
       "desc": "INT[Tommy Boyce and Bobby Hart]",
-      "duration": 67,
-      "estimated": true
+      "duration": 120
     },
     {
       "id": "v0qPy6XBujI",
       "date": "1969-12-20",
       "guests": "Tommy Boyce & Bobby Hart / Kathy Garver",
       "desc": "INT[Tommy Boyce and Bobby Hart]",
-      "duration": 67,
-      "estimated": true
+      "duration": 120
     },
     {
       "id": "wrKq4g6tMy8",
       "date": "1969-12-20",
       "guests": "Tommy Boyce & Bobby Hart / Kathy Garver",
       "desc": "INT[Kathy Garver]",
-      "duration": 67,
-      "estimated": true
+      "duration": 107
     },
     {
       "id": "tmi0_bVjMSY",
       "date": "1969-12-20",
       "guests": "Tommy Boyce & Bobby Hart / Kathy Garver",
       "desc": "INT[Kathy Garver]",
-      "duration": 67,
-      "estimated": true
+      "duration": 107
     },
     {
       "id": "fBnxMcRvYPg",
       "date": "1970-02-21",
       "guests": "Jackson 5 / Diana Ross & Supremes (on film)",
       "desc": "INT[The Jackson 5]",
-      "duration": 67,
-      "estimated": true
+      "duration": 167
     },
     {
       "id": "EVFPVGDukr8",
       "date": "1970-02-21",
       "guests": "Jackson 5 / Diana Ross & Supremes (on film)",
       "desc": "PFM[The Jackson 5]",
-      "duration": 158,
-      "estimated": true
+      "duration": 579
     },
     {
       "id": "eLlFdWK226Q",
       "date": "1970-02-21",
       "guests": "Jackson 5 / Diana Ross & Supremes (on film)",
       "desc": "PFM[The Jackson 5]",
-      "duration": 158,
-      "estimated": true
+      "duration": 855
     },
     {
       "id": "zbfkbozdNik",
       "date": "1970-05-09",
       "guests": "The Grass Roots / Crabby Appleton",
       "desc": "DNC[American Bandstand May 9 1970 Crabby Appleton]",
-      "duration": 202,
-      "estimated": true
+      "duration": 470
     },
     {
       "id": "HQfBIGyGFWM",
       "date": "1970-05-16",
       "guests": "The Chairman of the Board / Bob Maurice",
       "desc": "DNC[The Grass Roots - Baby Hold On]",
-      "duration": 202,
-      "estimated": true
+      "duration": 180
     },
     {
       "id": "IMwDJW3W7ss",
       "date": "1970-05-16",
       "guests": "The Chairman of the Board / Bob Maurice",
       "desc": "DNC[The Grass Roots - Baby Hold On]",
-      "duration": 202,
-      "estimated": true
+      "duration": 180
     },
     {
       "id": "hKxauiVTWwE",
       "date": "1970-05-16",
       "guests": "The Chairman of the Board / Bob Maurice",
       "desc": "DNC[Creedence Clearwater Revival - Run Through the Jungle]",
-      "duration": 202,
-      "estimated": true
+      "duration": 154
     },
     {
       "id": "Sy2NOSmHXto",
       "date": "1970-05-16",
       "guests": "The Chairman of the Board / Bob Maurice",
       "desc": "DNC[Rate A Record]",
-      "duration": 202,
-      "estimated": true
+      "duration": 362
     },
     {
       "id": "tauy_XeaRgA",
       "date": "1970-05-16",
       "guests": "The Chairman of the Board / Bob Maurice",
       "desc": "PFM[Chairman of the Board - (You've Got Me) Dangling on a String]",
-      "duration": 158,
-      "estimated": true
+      "duration": 184
     },
     {
       "id": "YyHJ93gj8XI",
       "date": "1970-05-16",
       "guests": "The Chairman of the Board / Bob Maurice",
       "desc": "DNC[Paul Revere & the Raiders - Gone Movin' On];DNC[Chuck Berry - Tulane]",
-      "duration": 202,
-      "estimated": true
+      "duration": 363
     },
     {
       "id": "DWYTnHMnVpw",
       "date": "1970-05-16",
       "guests": "The Chairman of the Board / Bob Maurice",
       "desc": "DNC[Creedence Clearwater Revival - Run Through the Jungle]",
-      "duration": 202,
-      "estimated": true
+      "duration": 151
     },
     {
       "id": "UNsSy0TiZck",
       "date": "1970-05-23",
       "guests": "Jack Blanchard & Misty Morgan",
       "desc": "DNC[Chicago - Make Me Smile]",
-      "duration": 202,
-      "estimated": true
+      "duration": 205
     },
     {
       "id": "0JR3VPlfAqY",
       "date": "1970-05-23",
       "guests": "Jack Blanchard & Misty Morgan",
       "desc": "FBC",
-      "duration": 152,
-      "estimated": true
+      "duration": 2710
     },
     {
       "id": "QAv1awtjkDs",
       "date": "1970-05-23",
       "guests": "Jack Blanchard & Misty Morgan",
       "desc": "SPT[The Brotherhood Of Man - United We Stand]",
-      "duration": 224,
-      "estimated": true
+      "duration": 197
     },
     {
       "id": "xPMXsF_uPDs",
       "date": "1970-05-23",
       "guests": "Jack Blanchard & Misty Morgan",
       "desc": "DNC[The Friends of Distinction - Love or Let Me Be Lonely]",
-      "duration": 202,
-      "estimated": true
+      "duration": 170
     },
     {
       "id": "Tkl49j9o6fQ",
       "date": "1970-05-23",
       "guests": "Jack Blanchard & Misty Morgan",
       "desc": "DNC[Creedence Clearwater Revival - Up Around the Bend]",
-      "duration": 202,
-      "estimated": true
+      "duration": 445
     },
     {
       "id": "CzFzOFKkWIw",
       "date": "1970-05-23",
       "guests": "Jack Blanchard & Misty Morgan",
       "desc": "SPT[The Brotherhood Of Man - United We Stand]",
-      "duration": 224,
-      "estimated": true
+      "duration": 269
     },
     {
       "id": "7tkQMTyHHy0",
       "date": "1970-05-23",
       "guests": "Jack Blanchard & Misty Morgan",
       "desc": "DNC[Marvin Gaye & Tammi Terrell - California Soul]",
-      "duration": 202,
-      "estimated": true
+      "duration": 244
     },
     {
       "id": "_yiLMnr8Dbo",
       "date": "1970-05-23",
       "guests": "Jack Blanchard & Misty Morgan",
       "desc": "DNC[El Chicano - Viva Tirado (Part I)]",
-      "duration": 202,
-      "estimated": true
+      "duration": 114
     },
     {
       "id": "aooPNyAcdLY",
       "date": "1970-05-23",
       "guests": "Jack Blanchard & Misty Morgan",
       "desc": "INT[Jack Blanchard & Misty Morgan]",
-      "duration": 67,
-      "estimated": true
+      "duration": 134
     },
     {
       "id": "0NNoyEdpgvI",
       "date": "1970-05-23",
       "guests": "Jack Blanchard & Misty Morgan",
       "desc": "INT[Jack Blanchard and Misty Morgan]",
-      "duration": 67,
-      "estimated": true
+      "duration": 134
     },
     {
       "id": "0eItU1bI1OI",
       "date": "1970-05-30",
       "guests": "Bobbi Martin / James Darren",
       "desc": "FBC",
-      "duration": 152,
-      "estimated": true
+      "duration": 2835
     },
     {
       "id": "XA6vWQf_yvY",
       "date": "1970-05-30",
       "guests": "Bobbi Martin / James Darren",
       "desc": "PFM[James Darren]",
-      "duration": 158,
-      "estimated": true
+      "duration": 421
     },
     {
       "id": "PiC3RscSBv4",
@@ -4632,48 +4332,42 @@
       "date": "1970-05-30",
       "guests": "Bobbi Martin / James Darren",
       "desc": "DNC[Simon & Garfunkel - Cecilia]",
-      "duration": 202,
-      "estimated": true
+      "duration": 235
     },
     {
       "id": "pFh_ltVIaeY",
       "date": "1970-05-30",
       "guests": "Bobbi Martin / James Darren",
       "desc": "DNC[If You Do Believe In Love];DNC[The Pipkins - Gimme Dat Ding]",
-      "duration": 202,
-      "estimated": true
+      "duration": 412
     },
     {
       "id": "9gvrAVQf2fI",
       "date": "1970-05-30",
       "guests": "Bobbi Martin / James Darren",
       "desc": "DNC[Simon & Garfunkel - Cecilia]",
-      "duration": 202,
-      "estimated": true
+      "duration": 235
     },
     {
       "id": "7H_J7-UtXw0",
       "date": "1970-05-30",
       "guests": "Bobbi Martin / James Darren",
       "desc": "SPT[Tom Jones - Daughter of Darkness]",
-      "duration": 224,
-      "estimated": true
+      "duration": 204
     },
     {
       "id": "9pFQRR6H8LI",
       "date": "1970-05-30",
       "guests": "Bobbi Martin / James Darren",
       "desc": "PFM[John Phillips - Down on the Bayou]",
-      "duration": 158,
-      "estimated": true
+      "duration": 205
     },
     {
       "id": "fr-pXffcmrs",
       "date": "1970-05-30",
       "guests": "Bobbi Martin / James Darren",
       "desc": "FBC[Part 1]",
-      "duration": 1490,
-      "estimated": true
+      "duration": 1557
     },
     {
       "id": "vQ4Q2rzexRM",
@@ -4696,24 +4390,21 @@
       "date": "1970-05-30",
       "guests": "Bobbi Martin / James Darren",
       "desc": "DNC[You Got Me Dangling on a String - You Got Me Dangling on a String]",
-      "duration": 202,
-      "estimated": true
+      "duration": 162
     },
     {
       "id": "MgJzxOkWFsc",
       "date": "1970-05-30",
       "guests": "Bobbi Martin / James Darren",
       "desc": "DNC[Bobbi Martin]",
-      "duration": 202,
-      "estimated": true
+      "duration": 470
     },
     {
       "id": "m7RVWOQ1Snw",
       "date": "1970-05-30",
       "guests": "Bobbi Martin / James Darren",
       "desc": "DNC[Rate A Record]",
-      "duration": 202,
-      "estimated": true
+      "duration": 407
     },
     {
       "id": "Qn67t8g9Iu0",
@@ -4728,8 +4419,7 @@
       "date": "1970-07-11",
       "guests": "Alive & Kicking / The Impressions",
       "desc": "PFM[Alive and Kicking - Tighter and Tighter]",
-      "duration": 158,
-      "estimated": true
+      "duration": 801
     },
     {
       "id": "SH-9cmSkdA4",
@@ -4744,31 +4434,26 @@
       "date": "undated",
       "guests": "David Cassidy / The Grass Roots",
       "desc": "PFM[Martha Reeves \u2013 My Baby Loves Me]",
-      "duration": 158,
-      "estimated": true
+      "duration": 186
     },
     {
       "id": "5AQinNTIIvw",
       "date": "undated",
       "guests": "David Cassidy / The Grass Roots",
       "desc": "DNC[The Five Royals - This is Dedicate to the One I love]",
-      "duration": 202,
-      "estimated": true
+      "duration": 172
     },
     {
       "id": "L2KpwAj-2xo",
       "date": "undated",
       "guests": "David Cassidy / The Grass Roots",
       "desc": "DNC[Avantis - Keep On Dancing]",
-      "duration": 202,
-      "estimated": true
+      "duration": 112
     }
   ],
-  "total_seconds": 141228,
+  "total_seconds": 190681,
   "stats": {
-    "measured": 166,
-    "estimated": 450,
-    "skipped_gone": 8,
-    "estimate_short_median": 152
+    "measured": 367,
+    "estimated": 235
   }
 }
