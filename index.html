@@ -22,22 +22,31 @@
       background: #000;
       overflow: hidden;
     }
-    #player { width: 100%; height: 100%; }
-    /* Block YouTube chrome / click-to-pause; leave bottom-right open for Skip Ad */
-    .block {
+    /* Zoom/crop so YouTube title + control bar sit outside the visible frame */
+    .player-crop {
       position: absolute;
-      z-index: 2;
-      background: transparent;
+      top: -12%;
+      left: -8%;
+      width: 116%;
+      height: 124%;
     }
-    /* Leave bottom-right open for Skip Ad + YouTube link */
-    .block-top { left: 0; right: 0; top: 0; height: 68%; }
-    .block-left { left: 0; width: 48%; bottom: 0; height: 32%; }
-    .block-mid {
-      left: 48%;
-      right: 36%;
-      bottom: 12%;
-      height: 20%;
+    #player,
+    #player iframe {
+      width: 100% !important;
+      height: 100% !important;
+      border: 0;
     }
+    /* Catch clicks/hover so YouTube chrome does not appear; hole for Skip Ad */
+    .shield {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      display: grid;
+      grid-template-columns: 1fr 38%;
+      grid-template-rows: 1fr 34%;
+    }
+    .shield > div { background: transparent; }
+    .shield .hole { pointer-events: none; }
     #meta { margin-top: 12px; font-size: 14px; line-height: 1.4; }
     #meta .muted { color: #666; }
     button {
@@ -56,10 +65,13 @@
   <button id="youtube" disabled>YouTube</button>
   <div id="status">Loading playlist…</div>
   <div class="player-wrap">
-    <div id="player"></div>
-    <div class="block block-top" aria-hidden="true"></div>
-    <div class="block block-left" aria-hidden="true"></div>
-    <div class="block block-mid" aria-hidden="true"></div>
+    <div class="player-crop">
+      <div id="player"></div>
+    </div>
+    <div class="shield" aria-hidden="true">
+      <div></div><div></div>
+      <div></div><div class="hole"></div>
+    </div>
   </div>
   <div id="meta">
     <div id="title">—</div>
@@ -196,6 +208,11 @@
       muteBtn.disabled = false;
       youtubeBtn.disabled = false;
       applyMute();
+      try {
+        const iframe = player.getIframe();
+        iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture');
+        iframe.style.border = '0';
+      } catch (_) {}
       setStatus('Ready — press Start');
     }
 
@@ -240,7 +257,9 @@
           modestbranding: 1,
           rel: 0,
           iv_load_policy: 3,
-          playsinline: 1
+          playsinline: 1,
+          cc_load_policy: 0,
+          autohide: 1
         },
         events: {
           onReady: onPlayerReady,
