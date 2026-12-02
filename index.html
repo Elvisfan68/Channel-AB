@@ -6,7 +6,7 @@
   <title>Channel AB</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Bungee&family=Monoton&family=Titan+One&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Bungee&family=Monoton&family=Titan+One&display=optional" rel="stylesheet">
   <style>
     * { box-sizing: border-box; }
     body {
@@ -74,8 +74,8 @@
     }
     .meta-main {
       display: flex;
-      align-items: center;
-      gap: 14px;
+      align-items: flex-start;
+      gap: 8px;
       min-width: 0;
       flex: 1;
     }
@@ -85,28 +85,36 @@
     #channel a { color: inherit; }
     .station-logo {
       flex-shrink: 0;
-      line-height: 0.9;
+      display: flex;
+      align-items: flex-start;
+      justify-content: flex-end;
+      height: 44px;
+      width: 5.25rem;
+      padding-top: 6px;
+      box-sizing: border-box;
+      line-height: 1;
       letter-spacing: 0.02em;
       user-select: none;
+      overflow: hidden;
     }
     .station-logo.logo-ab {
-      font-family: "Bebas Neue", sans-serif;
+      font-family: "Bebas Neue", "Arial Narrow", sans-serif;
       font-size: 42px;
     }
     .station-logo.logo-ab2 {
-      font-family: "Monoton", cursive;
+      font-family: "Monoton", "Courier New", cursive;
       font-size: 28px;
     }
     .station-logo.logo-ab3 {
-      font-family: "Bungee", sans-serif;
+      font-family: "Bungee", Impact, sans-serif;
       font-size: 26px;
     }
     .station-logo.logo-ab4 {
-      font-family: "Titan One", cursive;
+      font-family: "Titan One", Impact, cursive;
       font-size: 30px;
     }
-    #stationLogo.station-logo { min-width: 4.5rem; }
     @media (max-width: 640px) {
+      .station-logo { height: 38px; width: 4.75rem; }
       .station-logo.logo-ab { font-size: 34px; }
       .station-logo.logo-ab2 { font-size: 22px; }
       .station-logo.logo-ab3 { font-size: 20px; }
@@ -412,8 +420,10 @@
       top: 0;
       bottom: 0;
       display: flex;
-      align-items: center;
-      padding: 8px 10px;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 2px;
+      padding: 10px;
       border-right: 1px solid #eee;
       box-sizing: border-box;
       overflow: hidden;
@@ -421,14 +431,34 @@
     }
     .guide-track-row.tuned .guide-slot { background: #fafafa; }
     .guide-track-row:hover .guide-slot { background: #f7f7f7; }
-    .guide-slot-title {
+    .guide-slot-title,
+    .guide-slot-more {
       font-size: 13px;
       font-weight: 600;
-      line-height: 1.25;
-      display: -webkit-box;
-      -webkit-line-clamp: 3;
-      -webkit-box-orient: vertical;
+      line-height: 1.2;
+      white-space: nowrap;
       overflow: hidden;
+      min-width: 0;
+      width: 100%;
+    }
+    .guide-slot-more {
+      font-weight: 500;
+      color: #666;
+    }
+    .guide-slot-title > span {
+      display: inline-block;
+      will-change: transform;
+    }
+    .guide-slot-title.is-overflow > span {
+      padding-right: 1.25em;
+      animation: guide-marquee var(--marquee-duration, 6s) ease-in-out infinite alternate;
+    }
+    @keyframes guide-marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(calc(-1 * var(--scroll-distance, 0px))); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .guide-slot-title.is-overflow > span { animation: none; }
     }
     @media (max-width: 640px) {
       #guideShell { grid-template-columns: 5.75rem 1fr; }
@@ -548,8 +578,8 @@
     const GUIDE_PX_PER_MIN = 8;
     const GUIDE_NOW_INSET_PX = 96;
     // Short clips pack into chunks; clips at/above SOLO stay alone.
-    const GUIDE_SOLO_SEC = 5 * 60;
-    const GUIDE_CHUNK_TARGET_SEC = 12 * 60;
+    const GUIDE_SOLO_SEC = 10 * 60;
+    const GUIDE_CHUNK_TARGET_SEC = 18 * 60;
     const STATIONS = [
       { id: 'ab', name: 'AB', blurb: 'Sequential', seed: null, logoClass: 'logo-ab' },
       { id: 'ab2', name: 'AB-2', blurb: 'Random', seed: 0xab2001, logoClass: 'logo-ab2' },
@@ -803,16 +833,24 @@
       return clipTitle(item);
     }
 
-    function chunkTitle(chunk) {
+    function chunkArtists(chunk) {
       const artists = [];
       chunk.items.forEach((item) => {
         const artist = clipArtist(item);
         if (artist && !artists.includes(artist)) artists.push(artist);
       });
-      if (!artists.length) return '';
-      if (artists.length === 1) return artists[0];
-      if (artists.length === 2) return artists[0] + ' · ' + artists[1];
-      return artists[0] + ' · +' + (artists.length - 1) + ' more';
+      return artists;
+    }
+
+    function chunkTitle(chunk) {
+      const artists = chunkArtists(chunk);
+      return artists[0] || '';
+    }
+
+    function chunkMoreLabel(chunk) {
+      const artists = chunkArtists(chunk);
+      if (artists.length <= 1) return '';
+      return '+' + (artists.length - 1) + ' more';
     }
 
     function chunkTooltip(chunk) {
@@ -1067,8 +1105,17 @@
           slotEl.title = chunkTooltip(slot);
           const title = document.createElement('div');
           title.className = 'guide-slot-title';
-          title.textContent = chunkTitle(slot);
+          const titleText = document.createElement('span');
+          titleText.textContent = chunkTitle(slot);
+          title.appendChild(titleText);
           slotEl.appendChild(title);
+          const more = chunkMoreLabel(slot);
+          if (more) {
+            const moreEl = document.createElement('div');
+            moreEl.className = 'guide-slot-more';
+            moreEl.textContent = more;
+            slotEl.appendChild(moreEl);
+          }
           row.appendChild(slotEl);
         });
 
@@ -1083,6 +1130,22 @@
 
       if (screenLocked) snapGuideToNow();
       else guideScrollEl.scrollLeft = prevScroll;
+      requestAnimationFrame(applyGuideMarquees);
+    }
+
+    function applyGuideMarquees() {
+      guideTracksEl.querySelectorAll('.guide-slot-title').forEach((title) => {
+        const span = title.querySelector('span');
+        if (!span) return;
+        title.classList.remove('is-overflow');
+        title.style.removeProperty('--scroll-distance');
+        title.style.removeProperty('--marquee-duration');
+        const overflowBy = span.scrollWidth - title.clientWidth;
+        if (overflowBy <= 1) return;
+        title.classList.add('is-overflow');
+        title.style.setProperty('--scroll-distance', overflowBy + 'px');
+        title.style.setProperty('--marquee-duration', Math.max(4, Math.min(14, overflowBy / 18)) + 's');
+      });
     }
 
     function guideFingerprint() {
