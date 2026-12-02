@@ -107,11 +107,26 @@
     }
     .station-logo.logo-ab3 {
       font-family: "Bungee", Impact, sans-serif;
-      font-size: 26px;
+      font-size: 20px;
+      align-items: center;
+      justify-content: center;
+      height: 34px;
+      width: auto;
+      min-width: 2.75rem;
+      margin-top: 6px;
+      padding: 3px 5px 2px;
+      border: 2px solid #000;
+      overflow: visible;
+    }
+    .station-logo.logo-ab3 sup {
+      font-size: 0.62em;
+      line-height: 0;
+      vertical-align: super;
     }
     .station-logo.logo-ab4 {
       font-family: "Titan One", Impact, cursive;
-      font-size: 30px;
+      font-size: 26px;
+      letter-spacing: 0.04em;
     }
     @media (max-width: 640px) {
       .station-logo {
@@ -120,8 +135,14 @@
       }
       .station-logo.logo-ab { font-size: 34px; }
       .station-logo.logo-ab2 { font-size: 22px; }
-      .station-logo.logo-ab3 { font-size: 20px; }
-      .station-logo.logo-ab4 { font-size: 24px; }
+      .station-logo.logo-ab3 {
+        font-size: 16px;
+        height: 28px;
+        min-width: 2.4rem;
+        margin-top: 4px;
+        padding: 2px 4px 1px;
+      }
+      .station-logo.logo-ab4 { font-size: 20px; }
       .meta-row {
         flex-direction: column;
         align-items: stretch;
@@ -357,11 +378,23 @@
     }
     .guide-station-name.logo-ab3 {
       font-family: "Bungee", sans-serif;
-      font-size: 15px;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      border: 2px solid #000;
+      padding: 2px 4px 1px;
+      line-height: 1;
+      width: fit-content;
+    }
+    .guide-station-name.logo-ab3 sup {
+      font-size: 0.62em;
+      line-height: 0;
+      vertical-align: super;
     }
     .guide-station-name.logo-ab4 {
       font-family: "Titan One", cursive;
-      font-size: 18px;
+      font-size: 16px;
+      letter-spacing: 0.04em;
     }
     .guide-station-blurb {
       font-size: 11px;
@@ -613,8 +646,8 @@
     const STATIONS = [
       { id: 'ab', name: 'AB', blurb: 'Sequential', seed: null, logoClass: 'logo-ab' },
       { id: 'ab2', name: 'AB-2', blurb: 'Random', seed: 0xab2001, logoClass: 'logo-ab2' },
-      { id: 'ab3', name: 'AB-3', blurb: 'Random', seed: 0xab3002, logoClass: 'logo-ab3' },
-      { id: 'ab4', name: 'AB-4', blurb: 'Random', seed: 0xab4003, logoClass: 'logo-ab4' }
+      { id: 'ab3', name: 'AB-3', blurb: 'Random', seed: 0xab3002, logoClass: 'logo-ab3', logoHtml: 'AB<sup>3</sup>' },
+      { id: 'ab4', name: 'AB.IV', blurb: 'Random', seed: 0xab4003, logoClass: 'logo-ab4' }
     ];
 
     let library = [];
@@ -983,11 +1016,16 @@
       return STATIONS.find((s) => s.id === stationId) || STATIONS[0];
     }
 
+    function applyStationMark(el, station) {
+      if (station.logoHtml) el.innerHTML = station.logoHtml;
+      else el.textContent = station.name;
+    }
+
     function updateStationLogo() {
       if (!stationLogoEl) return;
       const station = stationById(tunedStationId);
       stationLogoEl.className = 'station-logo channel-only ' + station.logoClass;
-      stationLogoEl.textContent = station.name;
+      applyStationMark(stationLogoEl, station);
       stationLogoEl.setAttribute('aria-label', 'Station ' + station.name);
       stationLogoEl.removeAttribute('aria-hidden');
     }
@@ -1148,7 +1186,7 @@
         stationEl.title = 'Tune to ' + station.name;
         const nameEl = document.createElement('div');
         nameEl.className = 'guide-station-name ' + station.logoClass;
-        nameEl.textContent = station.name;
+        applyStationMark(nameEl, station);
         const blurbEl = document.createElement('div');
         blurbEl.className = 'guide-station-blurb';
         blurbEl.textContent = station.blurb;
