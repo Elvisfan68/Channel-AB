@@ -29,13 +29,14 @@
       z-index: 2;
       background: transparent;
     }
-    .block-top { left: 0; right: 0; top: 0; height: 72%; }
-    .block-left { left: 0; width: 55%; bottom: 0; height: 28%; }
+    /* Leave bottom-right open for Skip Ad + YouTube link */
+    .block-top { left: 0; right: 0; top: 0; height: 68%; }
+    .block-left { left: 0; width: 48%; bottom: 0; height: 32%; }
     .block-mid {
-      left: 55%;
-      right: 28%;
-      bottom: 14%;
-      height: 14%;
+      left: 48%;
+      right: 36%;
+      bottom: 12%;
+      height: 20%;
     }
     #meta { margin-top: 12px; font-size: 14px; line-height: 1.4; }
     #meta .muted { color: #666; }
@@ -52,6 +53,7 @@
   <button id="start" disabled>Start</button>
   <button id="resync" disabled>Resync</button>
   <button id="mute" disabled>Mute</button>
+  <button id="youtube" disabled>YouTube</button>
   <div id="status">Loading playlist…</div>
   <div class="player-wrap">
     <div id="player"></div>
@@ -87,6 +89,7 @@
     const startBtn = document.getElementById('start');
     const resyncBtn = document.getElementById('resync');
     const muteBtn = document.getElementById('mute');
+    const youtubeBtn = document.getElementById('youtube');
 
     function setStatus(msg) { statusEl.textContent = msg; }
 
@@ -167,10 +170,17 @@
       }
     }
 
+    function currentVideoId() {
+      if (currentIndex != null && library[currentIndex]) return library[currentIndex].id;
+      const sync = getSync();
+      return sync ? sync.item.id : null;
+    }
+
     function onPlayerReady() {
       startBtn.disabled = false;
       resyncBtn.disabled = false;
       muteBtn.disabled = false;
+      youtubeBtn.disabled = false;
       applyMute();
       setStatus('Ready — press Start');
     }
@@ -241,6 +251,12 @@
     muteBtn.addEventListener('click', () => {
       userMuted = !userMuted;
       applyMute();
+    });
+
+    youtubeBtn.addEventListener('click', () => {
+      const id = currentVideoId();
+      if (!id) return;
+      window.open('https://www.youtube.com/watch?v=' + id, '_blank', 'noopener,noreferrer');
     });
 
     async function init() {
