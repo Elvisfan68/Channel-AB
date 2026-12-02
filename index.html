@@ -785,16 +785,48 @@
       return out;
     }
 
+    function clipArtist(item) {
+      const raw = (item.desc || '').trim();
+      const artists = [];
+      const re = /[A-Z]{2,4}\[([^\]]*)\]/g;
+      let m;
+      while ((m = re.exec(raw)) !== null) {
+        const text = m[1].trim();
+        if (!text) continue;
+        const artist = text.split(/\s+[-–—]\s+/)[0].trim();
+        if (artist && !artists.includes(artist)) artists.push(artist);
+      }
+      if (artists.length) return artists.join(' · ');
+      if (/^FBC\b/i.test(raw)) return 'Full broadcast';
+      if (/^RCL\b/i.test(raw)) return 'Recap';
+      if (/^RXN\b/i.test(raw)) return 'Rate-a-record';
+      return clipTitle(item);
+    }
+
     function chunkTitle(chunk) {
-      if (!chunk.items.length) return '';
-      const first = clipTitle(chunk.items[0]);
-      if (chunk.count === 1) return first;
-      if (chunk.count === 2) return first + ' · ' + clipTitle(chunk.items[1]);
-      return first + ' · +' + (chunk.count - 1) + ' more';
+      const artists = [];
+      chunk.items.forEach((item) => {
+        const artist = clipArtist(item);
+        if (artist && !artists.includes(artist)) artists.push(artist);
+      });
+      if (!artists.length) return '';
+      if (artists.length === 1) return artists[0];
+      if (artists.length === 2) return artists[0] + ' · ' + artists[1];
+      return artists[0] + ' · +' + (artists.length - 1) + ' more';
     }
 
     function chunkTooltip(chunk) {
-      return chunk.items.map((item, idx) => (idx + 1) + '. ' + clipTitle(item)).join('\n');
+      return chunk.items.map((item, idx) => {
+        const tags = itemTags(item);
+        const type = tags.length ? tags.join('/') : 'Clip';
+        const title = clipTitle(item);
+        const date = formatDate(item.date);
+        const dur = formatDuration(item.duration);
+        const parts = [(idx + 1) + '.', type + ':', title];
+        if (date) parts.push('·', date);
+        parts.push('·', dur);
+        return parts.join(' ');
+      }).join('\n');
     }
 
     function markTunedRow() {
