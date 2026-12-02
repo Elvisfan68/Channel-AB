@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Channel AB</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, sans-serif;
+      background: #fff;
+      color: #000;
+      max-width: 960px;
+      margin-inline: auto;
+      padding: 16px;
+    }
+    #player { width: 100%; aspect-ratio: 16 / 9; background: #000; }
+    #meta { margin-top: 12px; font-size: 14px; line-height: 1.4; }
+    #meta .muted { color: #666; }
+    button {
+      font: inherit;
+      padding: 8px 14px;
+      margin: 0 8px 12px 0;
+      cursor: pointer;
+    }
+    #status { font-size: 13px; color: #666; margin-bottom: 8px; }
+  </style>
+</head>
+<body>
+  <button id="start" disabled>Start</button>
+  <button id="resync" disabled>Resync</button>
+  <div id="status">Loading playlist…</div>
+  <div id="player"></div>
+  <div id="meta">
+    <div id="title">—</div>
+    <div id="detail" class="muted"></div>
+  </div>
+
+  <script>
+    // YouTube embeds can show ads. We cannot turn them off.
+    // Sync fix: every second, compare playback time to the global clock
+    // and seek if drift is large (typical after an ad).
+
+    const DRIFT_SEC = 2.5;
+    const SYNC_MS = 1000;
+
+    let library = [];
+    let totalLoop = 0;
+    let player = null;
+    let currentIndex = null;
+    let started = false;
+    let syncTimer = null;
+    let seeking = false;
+
+    const statusEl = document.getElementById('status');
+    const titleEl = document.getElementById('title');
+    const detailEl = document.getElementById('detail');
+    const startBtn = document.getElementById('start');
+    const resyncBtn = document.getElementById('resync');
+
+    function setStatus(msg) { statusEl.textContent = msg; }
+
+    function getSync() {
+      if (!library.length || !totalLoop) return null;
+      let pos = Math.floor(Date.now() / 1000) % totalLoop;
+      for (let i = 0; i < library.length; i++) {
+        const d = library[i].duration;
+        if (pos < d) return { index: i, seek: pos, item: library[i] };
+        pos -= d;
+      }
+      return null;
+    }
+
+    function showMeta(item) {
+      titleEl.textContent = item.desc || item.id;
+      const bits = [item.date, item.guests].filter(Boolean);
+      detailEl.textContent = bits.join(' · ');
+    }
+
+    function loadSlot(item, seek, force) {
+      if (!player || typeof player.loadVideoById !== 'function') return;
+      showMeta(item);
+      seeking = true;
+      player.loadVideoById({ videoId: item.id, startSeconds: Math.max(0, seek) });
+      player.unMute();
+      player.setVolume(100);
+      setTimeout(() => { seeking = false; }, 1500);
+      setStatus(force ? 'Resynced' : 'On air');
+    }
+
+    function hardResync() {
+      const sync = getSync();
+      if (!sync) return;
+      currentIndex = sync.index;
+      loadSlot(sync.item, sync.seek, true);
+    }
+
+    function checkSync() {
+      if (!started || !player || typeof player.getCurrentTime !== 'function') return;
+      const sync = getSync();
+      if (!sync) return;
+
+      if (currentIndex !== sync.index) {
+        currentIndex = sync.index;
+        loadSlot(sync.item, sync.seek, false);
+        return;
+      }
+
+      // Same clip: correct ad / buffer drift against the global clock.
+      if (seeking) return;
+      const state = player.getPlayerState();
+      // 1=playing, 2=paused (ads often look like paused/buffering)
+      if (state !== YT.PlayerState.PLAYING && state !== YT.PlayerState.BUFFERING && state !== YT.PlayerState.PAUSED) {
+        return;
+      }
+      const actual = player.getCurrentTime();
+      if (typeof actual !== 'number' || Number.isNaN(actual)) return;
+      const drift = Math.abs(actual - sync.seek);
+      if (drift > DRIFT_SEC) {
+        seeking = true;
+        player.seekTo(sync.seek, true);
+        if (state !== YT.PlayerState.PLAYING) player.playVideo();
+        setStatus(`Corrected ${drift.toFixed(1)}s drift`);
+        setTimeout(() => { seeking = false; }, 1200);
+      }
+    }
+
+    function onPlayerReady() {
+      startBtn.disabled = false;
+      resyncBtn.disabled = false;
+      setStatus('Ready — press Start');
+    }
+
+    function onPlayerStateChange(event) {
+      if (!started) return;
+      if (event.data === YT.PlayerState.ENDED) {
+        currentIndex = null;
+        checkSync();
+      }
+      // After an ad, YouTube often resumes PLAYING behind the clock.
+      if (event.data === YT.PlayerState.PLAYING) {
+        checkSync();
+      }
+    }
+
+    function onPlayerError() {
+      setStatus('Clip failed — skipping');
+      // Skip this slot for this loop by jumping to next scheduled item.
+      const sync = getSync();
+      if (!sync) return;
+      const next = (sync.index + 1) % library.length;
+      currentIndex = null;
+      // Advance global position conceptually by loading whatever clock says soon;
+      // force next item immediately with seek 0 relative to its slot start.
+      let pos = 0;
+      for (let i = 0; i < next; i++) pos += library[i].duration;
+      // Recompute using clock; if still on bad item, nudge index.
+      setTimeout(() => {
+        const again = getSync();
+        if (again && again.index === sync.index) {
+          currentIndex = next;
+          loadSlot(library[next], 0, true);
+        } else {
+          checkSync();
+        }
+      }, 500);
+    }
+
+    window.onYouTubeIframeAPIReady = function () {
+      player = new YT.Player('player', {
+        width: '100%',
+        height: '100%',
+        playerVars: {
+          autoplay: 0,
+          controls: 1,
+          modestbranding: 1,
+          rel: 0,
+          iv_load_policy: 3,
+          playsinline: 1
+        },
+        events: {
+          onReady: onPlayerReady,
+          onStateChange: onPlayerStateChange,
+          onError: onPlayerError
+        }
+      });
+    };
+
+    startBtn.addEventListener('click', () => {
+      started = true;
+      startBtn.disabled = true;
+      hardResync();
+      if (syncTimer) clearInterval(syncTimer);
+      syncTimer = setInterval(checkSync, SYNC_MS);
+    });
+
+    resyncBtn.addEventListener('click', () => {
+      hardResync();
+    });
+
+    async function init() {
+      try {
+        const res = await fetch('playlist.json?t=' + Date.now());
+        const data = await res.json();
+        library = (data.items || []).filter(it => it.id && it.duration > 0);
+        totalLoop = library.reduce((s, it) => s + it.duration, 0);
+        if (!library.length) {
+          setStatus('No playable items in playlist.json');
+          return;
+        }
+        const hours = (totalLoop / 3600).toFixed(1);
+        setStatus(`Loaded ${library.length} clips · ${hours}h loop`);
+        const tag = document.createElement('script');
+        tag.src = 'https://www.youtube.com/iframe_api';
+        document.head.appendChild(tag);
+      } catch (e) {
+        setStatus('Failed to load playlist.json');
+        console.error(e);
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>
