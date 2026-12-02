@@ -22,15 +22,10 @@
       background: #000;
       overflow: hidden;
     }
-    .player-crop {
-      position: absolute;
-      top: -12%;
-      left: -8%;
-      width: 116%;
-      height: 124%;
-    }
     #player,
     #player iframe {
+      position: absolute;
+      inset: 0;
       width: 100% !important;
       height: 100% !important;
       border: 0;
@@ -48,11 +43,15 @@
         58% 64%, 58% 100%, 0% 100%
       );
     }
-    #status { font-size: 13px; color: #666; margin-bottom: 8px; }
     #meta {
       margin-top: 12px;
       font-size: 14px;
       line-height: 1.4;
+    }
+    #status {
+      margin-top: 8px;
+      font-size: 13px;
+      color: #666;
     }
     .meta-row {
       display: flex;
@@ -104,11 +103,8 @@
   </style>
 </head>
 <body>
-  <div id="status">Loading playlist…</div>
   <div class="player-wrap" id="playerWrap">
-    <div class="player-crop">
-      <div id="player"></div>
-    </div>
+    <div id="player"></div>
     <div class="shield" aria-hidden="true"></div>
   </div>
   <div id="meta">
@@ -138,6 +134,7 @@
       </div>
     </div>
   </div>
+  <div id="status">Loading playlist…</div>
 
   <script>
     // YouTube embeds can show ads. We cannot turn them off or click Skip for you.
@@ -203,9 +200,17 @@
 
     function clipTitle(item) {
       const raw = (item.desc || '').trim();
-      const m = raw.match(/^[A-Z]{2,4}\[(.*)\]$/);
-      if (m) return m[1].trim();
-      return raw || item.id;
+      if (!raw) return item.id;
+      // Handle one or more tags: DNC[a];DNC[b] / PFM[x];INT[y]
+      const parts = [];
+      const re = /[A-Z]{2,4}\[([^\]]*)\]/g;
+      let m;
+      while ((m = re.exec(raw)) !== null) {
+        const text = m[1].trim();
+        if (text) parts.push(text);
+      }
+      if (parts.length) return parts.join(' · ');
+      return raw.replace(/^[A-Z]{2,4}\[/, '').replace(/\]$/, '').trim() || item.id;
     }
 
     function formatDate(raw) {
