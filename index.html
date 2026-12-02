@@ -119,6 +119,31 @@
       .station-logo.logo-ab2 { font-size: 22px; }
       .station-logo.logo-ab3 { font-size: 20px; }
       .station-logo.logo-ab4 { font-size: 24px; }
+      .meta-row {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+      }
+      .meta-text {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        min-width: 0;
+      }
+      #title,
+      #detail,
+      #channel {
+        display: block;
+        overflow-wrap: anywhere;
+        word-break: break-word;
+      }
+      .controls-col {
+        align-items: flex-start;
+      }
+      #status {
+        text-align: left;
+        max-width: none;
+      }
     }
     .controls-col {
       display: flex;
