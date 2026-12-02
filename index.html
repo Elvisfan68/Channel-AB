@@ -183,6 +183,13 @@
       muteBtn.setAttribute('aria-label', userMuted ? 'Unmute' : 'Mute');
     }
 
+    function disableCaptions() {
+      if (!player) return;
+      try { player.unloadModule('captions'); } catch (_) {}
+      try { player.unloadModule('cc'); } catch (_) {}
+      try { player.setOption('captions', 'track', {}); } catch (_) {}
+    }
+
     function getSync() {
       if (!library.length || !totalLoop) return null;
       let pos = Math.floor(Date.now() / 1000) % totalLoop;
@@ -290,6 +297,7 @@
       applyMute();
       setTimeout(() => {
         seeking = false;
+        disableCaptions();
         updateChannelCredit();
       }, 1500);
       setStatus(force ? 'Resynced' : 'On air');
@@ -365,6 +373,7 @@
       }
       if (event.data === YT.PlayerState.PLAYING) {
         applyMute();
+        disableCaptions();
         updateChannelCredit();
         checkSync();
       }
